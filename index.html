@@ -1,614 +1,509 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<title>Emmanuel Villegas — Full-Stack Developer</title>
+<meta name="description" content="Emmanuel Villegas Urrea — Full-Stack Developer & SaaS Founder. Medellín, Colombia. React, Next.js, Node.js, TypeScript, AI integrations, cybersecurity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070a07;
+  --bg-soft:#0c110c;
+  --panel:rgba(10,18,12,0.82);
+  --green:#3bff6b;
+  --green-dim:#1f8f3f;
+  --green-glow:rgba(59,255,107,0.5);
+  --amber:#ffb000;
+  --cyan:#36f0d4;
+  --red:#ff5f56;
+  --yellow:#ffbd2e;
+  --text:#c8f2d0;
+  --dim:#5c7a62;
+  --line:rgba(59,255,107,0.18);
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--mono);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:var(--green);text-decoration:none;}
+a:hover{color:#fff;text-shadow:0 0 12px var(--green-glow);}
+::selection{background:rgba(59,255,107,0.3);color:#fff;}
+body::-webkit-scrollbar{width:9px;}
+body::-webkit-scrollbar-track{background:#060806;}
+body::-webkit-scrollbar-thumb{background:var(--green-dim);border-radius:2px;}
+body::-webkit-scrollbar-thumb:hover{background:var(--green);}
+
+/* CRT / scanline overlay */
+.crt{position:fixed;inset:0;pointer-events:none;z-index:9999;}
+.crt::before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,0.12) 3px,rgba(0,0,0,0) 4px);
+  mix-blend-mode:multiply;opacity:0.5;
+}
+.crt::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,0.45) 100%);
+}
+/* animated grid bg */
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 10%,#000 20%,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 10%,#000 20%,transparent 80%);
+  opacity:0.5;animation:gridscroll 20s linear infinite;
+}
+@keyframes gridscroll{from{background-position:0 0;}to{background-position:0 42px;}}
+.bg-glow{position:fixed;z-index:0;pointer-events:none;filter:blur(90px);opacity:0.5;}
+.bg-glow.g1{top:-180px;left:50%;transform:translateX(-50%);width:800px;height:420px;background:radial-gradient(ellipse,rgba(59,255,107,0.22),transparent 70%);}
+.bg-glow.g2{bottom:-220px;right:-120px;width:620px;height:620px;background:radial-gradient(circle,rgba(54,240,212,0.12),transparent 70%);}
+
+@keyframes blink{0%,49%{opacity:1;}50%,100%{opacity:0;}}
+@keyframes flicker{0%,100%{opacity:1;}92%{opacity:1;}93%{opacity:0.75;}94%{opacity:1;}}
+.cursor{display:inline-block;width:10px;height:1.1em;background:var(--green);margin-left:3px;vertical-align:-2px;animation:blink 1s step-end infinite;box-shadow:0 0 8px var(--green-glow);}
+
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px;}
+
+/* NAV */
+header{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(7,10,7,0.7);border-bottom:1px solid var(--line);}
+nav{max-width:1080px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.dots{display:flex;gap:7px;}
+.dots span{width:12px;height:12px;border-radius:50%;}
+.dots .r{background:var(--red);}.dots .y{background:var(--yellow);}.dots .g{background:#27c93f;}
+.navtitle{color:var(--dim);font-size:13px;white-space:nowrap;}
+.navtitle b{color:var(--green);}
+.navlinks{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;}
+.navlinks a{font-size:13px;color:var(--dim);padding:6px 10px;border-radius:4px;transition:all .2s;}
+.navlinks a:hover{color:var(--green);background:rgba(59,255,107,0.08);text-shadow:none;}
+.navlinks a::before{content:"./";color:var(--green-dim);}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+.lang button{font-family:var(--mono);font-size:12px;font-weight:700;border:0;padding:6px 10px;cursor:pointer;background:transparent;color:var(--dim);transition:all .2s;}
+.lang button.on{background:var(--green);color:#041007;}
+.btn-cv{font-family:var(--mono);font-size:12px;font-weight:700;color:#041007;background:var(--green);padding:7px 13px;border-radius:4px;border:1px solid var(--green);transition:all .2s;box-shadow:0 0 14px rgba(59,255,107,0.3);}
+.btn-cv:hover{background:#fff;color:#041007;text-shadow:none;box-shadow:0 0 24px var(--green-glow);}
+
+/* prompt line */
+.prompt{color:var(--dim);font-size:13.5px;margin:0 0 10px;}
+.prompt .u{color:var(--green);}
+.prompt .p{color:var(--cyan);}
+.prompt .c{color:#fff;}
+.comment{color:var(--dim);}
+.comment::before{content:"# ";}
+
+section{padding:76px 0 8px;}
+.sec-head{font-family:var(--mono);}
+h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4vw,40px);font-weight:700;color:#fff;margin:6px 0 6px;letter-spacing:-0.01em;}
+h2 .brk{color:var(--green);}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:80px;}
+.hero-term{border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:0 0 60px rgba(59,255,107,0.08),inset 0 0 60px rgba(0,0,0,0.5);overflow:hidden;animation:flicker 8s infinite;}
+.hero-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(0,0,0,0.3);}
+.hero-bar .t{color:var(--dim);font-size:12.5px;margin-left:8px;}
+.hero-body{padding:clamp(20px,4vw,40px);}
+.hero-body .line{margin:0 0 6px;font-size:14px;}
+.hero-name{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,7vw,68px);font-weight:700;line-height:1.02;letter-spacing:-0.03em;margin:14px 0;color:#fff;}
+.hero-name .accent{color:var(--green);text-shadow:0 0 24px var(--green-glow);}
+.hero-role{font-size:clamp(15px,2.2vw,21px);color:var(--cyan);margin:0 0 18px;min-height:1.4em;}
+.hero-desc{color:var(--text);max-width:62ch;margin:0 0 26px;font-size:14.5px;}
+.hero-desc .hl{color:var(--amber);}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;}
+.cta{font-family:var(--mono);font-size:14px;font-weight:700;padding:12px 22px;border-radius:6px;transition:all .25s;cursor:pointer;border:1px solid var(--green);}
+.cta.solid{background:var(--green);color:#041007;box-shadow:0 0 20px rgba(59,255,107,0.35);}
+.cta.solid:hover{background:#fff;color:#041007;text-shadow:none;transform:translateY(-2px);box-shadow:0 0 34px var(--green-glow);}
+.cta.ghost{background:transparent;color:var(--green);}
+.cta.ghost:hover{background:rgba(59,255,107,0.1);transform:translateY(-2px);}
+.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);}
+.hero-meta div{font-size:12.5px;color:var(--dim);}
+.hero-meta b{color:var(--green);font-size:20px;font-family:'Space Grotesk',sans-serif;display:block;}
+
+/* reveal */
+[data-rev]{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);}
+[data-rev].in{opacity:1;transform:none;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:start;}
+@media(max-width:720px){.about-grid{grid-template-columns:1fr;}}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:22px;transition:all .3s;}
+.card:hover{border-color:var(--green-dim);box-shadow:0 0 30px rgba(59,255,107,0.12);}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.stat{border:1px solid var(--line);border-radius:8px;padding:16px;background:rgba(0,0,0,0.25);}
+.stat b{font-family:'Space Grotesk',sans-serif;font-size:30px;color:var(--green);display:block;text-shadow:0 0 16px rgba(59,255,107,0.3);}
+.stat span{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:0.06em;}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+@media(max-width:720px){.proj-grid{grid-template-columns:1fr;}}
+.proj{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden;transition:all .3s;display:flex;flex-direction:column;}
+.proj:hover{border-color:var(--green);transform:translateY(-4px);box-shadow:0 14px 50px rgba(0,0,0,0.5),0 0 30px rgba(59,255,107,0.15);}
+.proj.feat{grid-column:1/-1;}
+.proj-top{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);background:rgba(0,0,0,0.3);font-size:12px;color:var(--dim);}
+.proj-top .fname{color:var(--cyan);}
+.badge{margin-left:auto;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:0.05em;}
+.badge.live{color:#27c93f;border:1px solid rgba(39,201,63,0.4);background:rgba(39,201,63,0.1);}
+.badge.dev{color:var(--amber);border:1px solid rgba(255,176,0,0.4);background:rgba(255,176,0,0.1);}
+.proj-body{padding:20px;flex:1;display:flex;flex-direction:column;gap:12px;}
+.proj h3{font-family:'Space Grotesk',sans-serif;font-size:23px;color:#fff;margin:0;}
+.proj h3 .yr{color:var(--dim);font-size:0.6em;font-weight:500;}
+.proj-link{font-size:12.5px;color:var(--cyan);}
+.proj p{margin:0;font-size:13.5px;color:var(--text);}
+.proj-stats{display:flex;gap:18px;flex-wrap:wrap;margin:4px 0;}
+.proj-stats div{font-size:11px;color:var(--dim);}
+.proj-stats b{font-family:'Space Grotesk',sans-serif;font-size:19px;color:var(--green);display:block;}
+.proj-stats .hot b{color:var(--amber);text-shadow:0 0 14px rgba(255,176,0,0.4);}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px;}
+.tag{font-size:10.5px;color:var(--green);border:1px solid var(--line);border-radius:4px;padding:3px 8px;background:rgba(59,255,107,0.05);}
+.tag::before{content:"<";color:var(--green-dim);}
+.tag::after{content:"/>";color:var(--green-dim);}
+.tag.ai{color:var(--cyan);border-color:rgba(54,240,212,0.3);background:rgba(54,240,212,0.07);}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:720px){.skills-grid{grid-template-columns:1fr;}}
+.skblock .skhead{color:var(--amber);font-size:13px;margin:0 0 10px;font-weight:700;}
+.skblock .skhead::before{content:"▸ ";color:var(--green);}
+.skills-list{display:flex;flex-wrap:wrap;gap:6px;}
+.skill{font-size:12px;color:var(--text);border:1px solid var(--line);border-radius:5px;padding:5px 10px;background:rgba(0,0,0,0.25);transition:all .2s;}
+.skill:hover{color:#fff;border-color:var(--green);background:rgba(59,255,107,0.1);box-shadow:0 0 14px rgba(59,255,107,0.2);}
+
+/* CONTACT */
+.contact-term{border:1px solid var(--green-dim);border-radius:10px;background:var(--panel);overflow:hidden;box-shadow:0 0 50px rgba(59,255,107,0.1);}
+.contact-body{padding:clamp(22px,4vw,40px);}
+.contact-body h2{margin-top:0;}
+.contact-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;}
+@media(max-width:560px){.contact-links{grid-template-columns:1fr;}}
+.clink{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:8px;padding:15px 18px;background:rgba(0,0,0,0.25);transition:all .25s;}
+.clink:hover{border-color:var(--green);background:rgba(59,255,107,0.08);transform:translateX(4px);}
+.clink .k{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:0.08em;display:block;}
+.clink .v{font-size:14px;color:#fff;}
+.clink .arr{color:var(--green);}
+
+footer{padding:40px 0 60px;text-align:center;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line);margin-top:70px;}
+footer a{margin:0 10px;}
+</style>
 </head>
 <body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-<style>
-:root { --accent:#8b5cf6; --accent-deep:#7c3aed; --cyan:#06b6d4; --glow:0.22; --glass-bg:rgba(255,255,255,0.04); --glass-border:rgba(255,255,255,0.14); --glass-blur:28px; --glass-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 24px 64px rgba(0,0,0,0.6); }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin:0; background:#070709; color:#e5e7eb; font-family:'IBM Plex Sans', system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
-a { color:#c4b5fd; text-decoration:none; }
-a:hover { color:#a78bfa; }
-::selection { background:rgba(139,92,246,0.4); }
-body::-webkit-scrollbar { width:5px; }
-body::-webkit-scrollbar-track { background:rgba(0,0,0,0.4); }
-body::-webkit-scrollbar-thumb { background:linear-gradient(180deg, var(--accent), var(--cyan)); border-radius:4px; }
-@keyframes pulseDot { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.35; transform:scale(0.72); } }
-@keyframes ringPulse { 0% { box-shadow:0 0 0 0 rgba(139,92,246,0.4); } 70% { box-shadow:0 0 0 14px rgba(139,92,246,0); } 100% { box-shadow:0 0 0 0 rgba(139,92,246,0); } }
-@keyframes gridDrift { 0% { transform:translateY(0); } 100% { transform:translateY(56px); } }
-@keyframes caret { 0%,49% { opacity:1; } 50%,100% { opacity:0; } }
-@keyframes floatOrb { 0%,100% { transform:translateY(0) scale(1); } 50% { transform:translateY(-30px) scale(1.05); } }
-@keyframes borderGlow { 0%,100% { opacity:0.5; } 50% { opacity:1; } }
-</style>
-</helmet>
+<div class="bg-grid"></div>
+<div class="bg-glow g1"></div>
+<div class="bg-glow g2"></div>
+<div class="crt"></div>
 
-<div style="position:relative; min-height:100vh; overflow-x:hidden; background:#09090b;">
+<header>
+  <nav>
+    <span class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></span>
+    <span class="navtitle"><b>emmanuel</b>@soykzeta: ~</span>
+    <div class="navlinks">
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="es" class="on">ES</button>
+      <button data-lang="en">EN</button>
+    </div>
+    <a class="btn-cv" href="./Emmanuel_Villegas_EN.pdf" download="Emmanuel_Villegas_EN.pdf" data-i18n="cv">./cv.pdf</a>
+  </nav>
+</header>
 
-  <div style="position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;">
-    <div id="gridLayer" style="position:absolute; inset:-60px; background-image:linear-gradient(rgba(255,255,255,0.038) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.038) 1px, transparent 1px); background-size:56px 56px; animation:gridDrift 16s linear infinite; mask-image:radial-gradient(ellipse 85% 55% at 50% 0%, #000 15%, transparent 72%); -webkit-mask-image:radial-gradient(ellipse 85% 55% at 50% 0%, #000 15%, transparent 72%);"></div>
-    <div style="position:absolute; top:-360px; left:50%; transform:translateX(-50%); width:1300px; height:800px; background:radial-gradient(ellipse at center, rgba(124,58,237,0.38), rgba(139,92,246,0.1) 45%, transparent 70%); filter:blur(28px); animation:floatOrb 18s ease-in-out infinite;"></div>
-    <div style="position:absolute; top:28%; right:-300px; width:900px; height:900px; background:radial-gradient(circle at center, rgba(6,182,212,0.2), rgba(6,182,212,0.06) 45%, transparent 65%); filter:blur(32px); animation:floatOrb 22s ease-in-out 4s infinite;"></div>
-    <div style="position:absolute; bottom:-240px; left:-240px; width:960px; height:760px; background:radial-gradient(circle at center, rgba(139,92,246,0.22), rgba(167,139,250,0.08) 45%, transparent 68%); filter:blur(28px); animation:floatOrb 26s ease-in-out 8s infinite;"></div>
-    <div style="position:absolute; top:55%; left:35%; width:600px; height:600px; background:radial-gradient(circle at center, rgba(34,211,238,0.07), transparent 60%); filter:blur(40px);"></div>
-    <div style="position:absolute; inset:0; background:linear-gradient(to bottom, transparent 60%, rgba(7,7,9,0.95) 100%);"></div>
-  </div>
+<main class="wrap">
 
-  <header style="position:fixed; top:18px; left:0; right:0; z-index:50; display:flex; justify-content:center; padding:0 16px;">
-    <nav style="display:flex; align-items:center; gap:clamp(10px,2vw,26px); flex-wrap:wrap; justify-content:center; backdrop-filter:blur(32px) saturate(1.8); -webkit-backdrop-filter:blur(32px) saturate(1.8); background:rgba(10,10,14,0.55); border:1px solid rgba(255,255,255,0.14); border-radius:999px; padding:10px 14px 10px 18px; box-shadow:0 24px 64px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.1), 0 0 0 1px rgba(139,92,246,0.08);">
-      <a href="#top" style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px; letter-spacing:0.04em; color:#fafafa; display:flex; align-items:center; gap:8px; transition:all .3s ease;" style-hover="color:#ffffff; text-shadow:0 0 18px rgba(139,92,246,0.95), 0 0 34px rgba(6,182,212,0.5);">
-        <span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:8px; border:1px solid rgba(139,92,246,0.5); background:linear-gradient(140deg, rgba(139,92,246,0.3), rgba(6,182,212,0.14)); font-size:11px;">EV</span>
-        SoyKzeta
-      </a>
-      <span style="width:1px; height:20px; background:rgba(255,255,255,0.12);"></span>
-      <div style="display:flex; align-items:center; gap:2px; flex-wrap:wrap; justify-content:center;">
-        <a href="#sobre-mi" style="font-size:13.5px; color:#a1a1aa; padding:7px 11px; border-radius:999px; transition:all .25s ease;" style-hover="color:#f4f4f5; background:rgba(255,255,255,0.06);">Sobre mí</a>
-        <a href="#proyectos" style="font-size:13.5px; color:#a1a1aa; padding:7px 11px; border-radius:999px; transition:all .25s ease;" style-hover="color:#f4f4f5; background:rgba(255,255,255,0.06);">Proyectos</a>
-        <a href="#ciberseguridad" style="font-size:13.5px; color:#a1a1aa; padding:7px 11px; border-radius:999px; transition:all .25s ease;" style-hover="color:#f4f4f5; background:rgba(255,255,255,0.06);">Ciberseguridad</a>
-        <a href="#habilidades" style="font-size:13.5px; color:#a1a1aa; padding:7px 11px; border-radius:999px; transition:all .25s ease;" style-hover="color:#f4f4f5; background:rgba(255,255,255,0.06);">Habilidades</a>
-        <a href="#contacto" style="font-size:13.5px; color:#a1a1aa; padding:7px 11px; border-radius:999px; transition:all .25s ease;" style-hover="color:#f4f4f5; background:rgba(255,255,255,0.06);">Contacto</a>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-term">
+      <div class="hero-bar">
+        <span class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></span>
+        <span class="t">— bash — emmanuel@soykzeta —</span>
       </div>
-      <div id="langToggle" role="group" aria-label="Idioma / Language" style="display:inline-flex; align-items:center; gap:2px; padding:3px; border-radius:999px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.04);">
-        <button type="button" data-lang="es" style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; letter-spacing:0.04em; color:#f5f3ff; background:linear-gradient(135deg, var(--accent-deep), var(--accent)); border:0; padding:6px 11px; border-radius:999px; cursor:pointer; transition:all .25s ease;">ES</button>
-        <button type="button" data-lang="en" style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; letter-spacing:0.04em; color:#a1a1aa; background:transparent; border:0; padding:6px 11px; border-radius:999px; cursor:pointer; transition:all .25s ease;">EN</button>
-      </div>
-      <a href="./Emmanuel_Villegas_EN.pdf" download="Emmanuel_Villegas_EN.pdf" style="font-size:13px; font-weight:600; color:#f5f3ff; background:linear-gradient(135deg, var(--accent-deep), var(--accent)); border:1px solid rgba(196,181,253,0.35); padding:9px 16px; border-radius:999px; transition:all .3s ease; box-shadow:0 0 18px rgba(139,92,246,0.28);" style-hover="box-shadow:0 0 30px rgba(139,92,246,0.6); transform:translateY(-1px);">Descargar CV</a>
-    </nav>
-  </header>
-
-  <main id="top" style="position:relative; z-index:1; max-width:1200px; margin:0 auto; padding:clamp(120px,16vh,180px) clamp(18px,4vw,32px) 0;">
-
-    <section style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:26px; padding:clamp(24px,6vh,64px) 0 clamp(40px,8vh,80px);">
-      <div data-reveal="" style="display:inline-flex; align-items:center; gap:10px; padding:7px 18px 7px 13px; border-radius:999px; border:1px solid rgba(139,92,246,0.4); background:linear-gradient(135deg, rgba(139,92,246,0.14), rgba(6,182,212,0.06)); backdrop-filter:blur(16px) saturate(1.5); -webkit-backdrop-filter:blur(16px) saturate(1.5); box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 24px rgba(139,92,246,0.2); animation:ringPulse 3.2s ease-out infinite;">
-        <span style="width:7px; height:7px; border-radius:50%; background:#a78bfa; box-shadow:0 0 10px #8b5cf6; animation:pulseDot 1.8s ease-in-out infinite;"></span>
-        <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.06em; color:#d4d4d8; text-transform:uppercase;">Disponible para roles remotos y desarrollo de software de alto impacto</span>
-      </div>
-
-      <h1 data-reveal="" style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(38px,6.4vw,76px); line-height:1.03; letter-spacing:-0.03em; margin:0; max-width:16ch; text-wrap:balance; color:#fafafa;">
-        Emmanuel Villegas <span style="color:#71717a; font-weight:400;">—</span> <span style="background:linear-gradient(105deg,#ffffff 10%, #c4b5fd 45%, #22d3ee 95%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;">Ingeniero Full-Stack &amp; Fundador de SaaS</span>
-      </h1>
-
-      <p data-reveal="" style="max-width:70ch; margin:0; font-size:clamp(15px,1.45vw,18.5px); line-height:1.7; color:#a1a1aa; font-weight:300; text-wrap:pretty;">
-        Especialista en arquitectura de software escalable, interfaces 3D/WebGL inmersivas, integraciones de IA (Anthropic Claude), APIs de pago y ciberseguridad/infraestructura.
-      </p>
-
-      <div data-reveal="" style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:4px;">
-        <a href="#proyectos" style="display:inline-flex; align-items:center; gap:10px; font-size:15px; font-weight:600; color:#ffffff; padding:14px 26px; border-radius:12px; background:linear-gradient(135deg, var(--accent-deep), var(--accent)); border:1px solid rgba(196,181,253,0.4); box-shadow:0 0 26px rgba(139,92,246,0.35); transition:all .3s ease;" style-hover="box-shadow:0 0 46px rgba(139,92,246,0.7); transform:translateY(-2px);">Ver Proyectos <span style="font-family:'JetBrains Mono',monospace;">→</span></a>
-        <a href="#contacto" style="display:inline-flex; align-items:center; gap:10px; font-size:15px; font-weight:600; color:#e4e4e7; padding:14px 26px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.12); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); transition:all .3s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff; box-shadow:0 0 25px rgba(6,182,212,0.22);">Contactar</a>
-      </div>
-
-      <div data-reveal="" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,118px), 1fr)); gap:10px; width:100%; max-width:860px; margin-top:26px; padding:18px; border-radius:20px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.025); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08), 0 20px 60px rgba(0,0,0,0.5);">
-        <div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 10px; border-radius:12px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.025); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#d4d4d8; transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2); transform:translateY(-3px); color:#ffffff;">Next.js</div>
-        <div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 10px; border-radius:12px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.025); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#d4d4d8; transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2); transform:translateY(-3px); color:#ffffff;">React 19</div>
-        <div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 10px; border-radius:12px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.025); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#d4d4d8; transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2); transform:translateY(-3px); color:#ffffff;">Three.js</div>
-        <div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 10px; border-radius:12px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.025); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#d4d4d8; transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2); transform:translateY(-3px); color:#ffffff;">TypeScript</div>
-        <div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 10px; border-radius:12px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.025); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#d4d4d8; transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2); transform:translateY(-3px); color:#ffffff;">Node.js</div>
-        <div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 10px; border-radius:12px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.025); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#d4d4d8; transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2); transform:translateY(-3px); color:#ffffff;">Redis</div>
-        <div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 10px; border-radius:12px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.025); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#d4d4d8; transition:all .3s ease;" style-hover="border-color:rgba(6,182,212,0.5); box-shadow:0 0 25px rgba(6,182,212,0.2); transform:translateY(-3px); color:#ffffff;">ISO 27001</div>
-      </div>
-    </section>
-
-    <section id="sobre-mi" data-reveal="" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,260px), 1fr)); gap:clamp(20px,3vw,40px); align-items:start; padding:clamp(40px,7vh,80px) 0; border-top:1px solid rgba(255,255,255,0.07);">
-      <div style="display:flex; flex-direction:column; gap:14px;">
-        <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent);">01 · Sobre mí</span>
-        <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(26px,3.2vw,38px); line-height:1.12; letter-spacing:-0.02em; margin:0; color:#fafafa;">Ingeniero de software y fundador SaaS en Medellín.</h2>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:22px;">
-        <p style="margin:0; font-size:16px; line-height:1.75; color:#a1a1aa; font-weight:300; text-wrap:pretty;">Construyo producto de punta a punta: arquitectura backend con colas asíncronas y bases de datos relacionales, interfaces inmersivas en 3D/WebGL, e integraciones de IA y pagos en producción. Trabajo también en infraestructura y ciberseguridad bajo ISO/IEC 27001:2022.</p>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,130px), 1fr)); gap:12px;">
-          <div style="padding:18px; border-radius:16px; border:1px solid rgba(139,92,246,0.25); background:linear-gradient(145deg, rgba(139,92,246,0.1), rgba(255,255,255,0.025)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 32px rgba(139,92,246,0.15);">
-            <div style="font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; color:#ffffff;">4</div>
-            <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#71717a; letter-spacing:0.05em; text-transform:uppercase; margin-top:4px;">Proyectos destacados</div>
-          </div>
-          <div style="padding:18px; border-radius:16px; border:1px solid rgba(6,182,212,0.25); background:linear-gradient(145deg, rgba(6,182,212,0.08), rgba(255,255,255,0.025)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 32px rgba(6,182,212,0.12);">
-            <div style="font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; color:#ffffff;">125</div>
-            <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#71717a; letter-spacing:0.05em; text-transform:uppercase; margin-top:4px;">Municipios en 3D</div>
-          </div>
-          <div style="padding:18px; border-radius:16px; border:1px solid rgba(139,92,246,0.25); background:linear-gradient(145deg, rgba(139,92,246,0.1), rgba(255,255,255,0.025)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 32px rgba(139,92,246,0.15);">
-            <div style="font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; color:#ffffff;">8</div>
-            <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#71717a; letter-spacing:0.05em; text-transform:uppercase; margin-top:4px;">Controles ISO aplicados</div>
-          </div>
+      <div class="hero-body">
+        <p class="line prompt"><span class="u">emmanuel</span>@<span class="p">soykzeta</span>:<span style="color:var(--cyan)">~</span>$ <span class="c">whoami</span></p>
+        <h1 class="hero-name">Emmanuel <span class="accent">Villegas</span></h1>
+        <p class="hero-role">&gt; <span id="typed"></span><span class="cursor"></span></p>
+        <p class="hero-desc" data-i18n="heroDesc">Arquitectura de software escalable, interfaces <span class="hl">3D/WebGL</span> inmersivas, integraciones de <span class="hl">IA (Anthropic Claude)</span>, APIs de pago y ciberseguridad/infraestructura bajo <span class="hl">ISO 27001</span>.</p>
+        <div class="hero-cta">
+          <a href="#projects" class="cta solid" data-i18n="ctaView">$ ver proyectos →</a>
+          <a href="#contact" class="cta ghost" data-i18n="ctaContact">$ contactar</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>4</b><span data-i18n="mProjects">proyectos destacados</span></div>
+          <div><b>125</b><span data-i18n="mMuni">municipios en 3D</span></div>
+          <div><b>+151%</b><span data-i18n="mGrowth">crecimiento de tráfico</span></div>
+          <div><b>8</b><span data-i18n="mIso">controles ISO</span></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="proyectos" style="padding:clamp(40px,7vh,80px) 0;">
-      <div data-reveal="" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:32px;">
-        <div style="display:flex; flex-direction:column; gap:12px;">
-          <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent);">02 · Proyectos destacados</span>
-          <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(28px,3.6vw,44px); line-height:1.1; letter-spacing:-0.02em; margin:0; color:#fafafa;">Trabajo en producción y en desarrollo</h2>
-        </div>
-        <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#52525b;">2025 — 2026</span>
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="prompt" data-rev><span class="u">emmanuel</span>@<span class="p">soykzeta</span>:~$ <span class="c">cat about.md</span></p>
+    <h2 data-rev><span class="brk">#</span> <span data-i18n="aboutTitle">Sobre mí</span></h2>
+    <div class="about-grid">
+      <div class="card" data-rev>
+        <p style="margin:0 0 14px;color:var(--amber);font-size:13px;" data-i18n="aboutRole">// Full-Stack Developer & SaaS Founder — Medellín, Colombia</p>
+        <p style="margin:0;" data-i18n="aboutText">Construyo producto de punta a punta: arquitectura backend con colas asíncronas y bases de datos relacionales, interfaces inmersivas en 3D/WebGL, e integraciones de IA y pagos en producción. Fundador y único desarrollador de FlowsFy, un SaaS multitenant con IA para tiendas físicas. También trabajo infraestructura y ciberseguridad bajo ISO/IEC 27001:2022.</p>
+        <p style="margin:16px 0 0;color:var(--dim);font-size:12.5px;" data-i18n="aboutEdu">// Ing. de Software — Tecnológico de Antioquia (en curso, 2027) · ES nativo / EN B1</p>
       </div>
-
-      <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:stretch;">
-
-        <article data-reveal="" style="flex:1 1 min(100%, 420px); min-width:0; display:flex; flex-direction:column; gap:22px; padding:clamp(22px,2.4vw,34px); border-radius:26px; border:1px solid rgba(255,255,255,0.13); background:linear-gradient(155deg, rgba(139,92,246,0.12), rgba(255,255,255,0.03) 40%, rgba(7,7,9,0.7) 100%); backdrop-filter:blur(28px) saturate(1.4); -webkit-backdrop-filter:blur(28px) saturate(1.4); box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(139,92,246,0.06); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.6); box-shadow:0 0 70px rgba(139,92,246,0.35), inset 0 1px 0 rgba(255,255,255,0.15), 0 32px 80px rgba(0,0,0,0.5);">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#c4b5fd; padding:5px 11px; border-radius:999px; border:1px solid rgba(139,92,246,0.4); background:rgba(139,92,246,0.12);">SaaS con IA / Multitenant</span>
-            <span style="display:inline-flex; align-items:center; gap:7px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#fbbf24; padding:5px 11px; border-radius:999px; border:1px solid rgba(251,191,36,0.3); background:rgba(251,191,36,0.08);"><span style="width:6px; height:6px; border-radius:50%; background:#fbbf24; animation:pulseDot 1.8s ease-in-out infinite;"></span>En desarrollo</span>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:14px;">
-            <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(28px,3.4vw,40px); letter-spacing:-0.02em; margin:0; color:#ffffff;">FlowsFy <span style="color:#52525b; font-weight:400; font-size:0.6em;">2026</span></h3>
-            <p style="margin:0; font-size:15.5px; line-height:1.7; color:#a1a1aa; font-weight:300; max-width:62ch; text-wrap:pretty;">Plataforma SaaS multitenant. Bot de WhatsApp con Anthropic Claude API que gestiona ventas, pedidos e inventario en lenguaje natural. Arquitectura con colas asíncronas BullMQ + Redis, pasarela Wompi y Facturación Electrónica DIAN.</p>
-          </div>
-
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,190px), 1fr)); gap:14px; margin-top:auto;">
-            <div style="display:flex; flex-direction:column; gap:9px; padding:16px; border-radius:16px; border:1px solid rgba(255,255,255,0.1); background:linear-gradient(145deg, rgba(255,255,255,0.04), rgba(0,0,0,0.6)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);">
-              <div style="display:flex; align-items:center; gap:8px; padding-bottom:9px; border-bottom:1px solid rgba(255,255,255,0.07);">
-                <span style="width:22px; height:22px; border-radius:50%; background:linear-gradient(140deg, rgba(139,92,246,0.5), rgba(6,182,212,0.3)); display:inline-block;"></span>
-                <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa;">Cliente · WhatsApp</span>
-              </div>
-              <div style="align-self:flex-start; max-width:88%; padding:8px 11px; border-radius:12px 12px 12px 3px; background:rgba(255,255,255,0.06); font-size:11.5px; line-height:1.45; color:#d4d4d8;">Hola, ¿tienen 12 sillas Nórdicas para hoy?</div>
-              <div style="align-self:flex-end; max-width:90%; padding:8px 11px; border-radius:12px 12px 3px 12px; background:linear-gradient(135deg, rgba(124,58,237,0.85), rgba(139,92,246,0.6)); font-size:11.5px; line-height:1.45; color:#f5f3ff;">Sí. Quedan 14 en bodega. Genero el pedido y te envío el link de pago Wompi.</div>
-              <div style="align-self:flex-start; display:flex; gap:4px; padding:9px 11px; border-radius:12px; background:rgba(255,255,255,0.05);">
-                <span style="width:5px; height:5px; border-radius:50%; background:#a78bfa; animation:pulseDot 1.4s ease-in-out infinite;"></span>
-                <span style="width:5px; height:5px; border-radius:50%; background:#a78bfa; animation:pulseDot 1.4s ease-in-out .2s infinite;"></span>
-                <span style="width:5px; height:5px; border-radius:50%; background:#a78bfa; animation:pulseDot 1.4s ease-in-out .4s infinite;"></span>
-              </div>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:12px; padding:16px; border-radius:16px; border:1px solid rgba(255,255,255,0.1); background:linear-gradient(145deg, rgba(255,255,255,0.04), rgba(0,0,0,0.6)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);">
-              <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:9px; border-bottom:1px solid rgba(255,255,255,0.07);">
-                <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa;">Dashboard · Órdenes</span>
-                <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#22d3ee;">live</span>
-              </div>
-              <div style="display:flex; align-items:flex-end; gap:6px; height:74px;">
-                <span style="flex:1; height:38%; border-radius:4px 4px 2px 2px; background:linear-gradient(180deg, rgba(139,92,246,0.9), rgba(139,92,246,0.25));"></span>
-                <span style="flex:1; height:58%; border-radius:4px 4px 2px 2px; background:linear-gradient(180deg, rgba(139,92,246,0.9), rgba(139,92,246,0.25));"></span>
-                <span style="flex:1; height:46%; border-radius:4px 4px 2px 2px; background:linear-gradient(180deg, rgba(139,92,246,0.9), rgba(139,92,246,0.25));"></span>
-                <span style="flex:1; height:76%; border-radius:4px 4px 2px 2px; background:linear-gradient(180deg, rgba(34,211,238,0.95), rgba(34,211,238,0.2)); box-shadow:0 0 16px rgba(34,211,238,0.35);"></span>
-                <span style="flex:1; height:62%; border-radius:4px 4px 2px 2px; background:linear-gradient(180deg, rgba(139,92,246,0.9), rgba(139,92,246,0.25));"></span>
-                <span style="flex:1; height:88%; border-radius:4px 4px 2px 2px; background:linear-gradient(180deg, rgba(139,92,246,0.9), rgba(139,92,246,0.25));"></span>
-              </div>
-              <div style="display:flex; flex-direction:column; gap:7px;">
-                <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#71717a;"><span>queue · bullmq</span><span style="color:#d4d4d8;">3 jobs</span></div>
-                <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#71717a;"><span>DIAN · factura</span><span style="color:#4ade80;">emitida</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div style="display:flex; flex-wrap:wrap; gap:7px; padding-top:6px;">
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Node.js</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Express</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">TypeScript</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Next.js</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Tailwind</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">PostgreSQL</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Prisma</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Redis</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">BullMQ</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#c4b5fd; padding:5px 9px; border-radius:7px; border:1px solid rgba(139,92,246,0.3); background:rgba(139,92,246,0.1);">Anthropic Claude API</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Wompi</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">AWS EC2</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Docker Compose</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Nginx</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Vercel</span>
-          </div>
-        </article>
-
-        <div style="flex:1 1 min(100%, 420px); min-width:0; display:flex; flex-direction:column; gap:16px;">
-
-        <article data-reveal="" style="display:flex; flex-direction:column; gap:18px; padding:clamp(22px,2.2vw,30px); border-radius:26px; border:1px solid rgba(255,255,255,0.13); background:linear-gradient(155deg, rgba(6,182,212,0.1), rgba(255,255,255,0.03) 40%, rgba(7,7,9,0.65) 100%); backdrop-filter:blur(28px) saturate(1.4); -webkit-backdrop-filter:blur(28px) saturate(1.4); box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(6,182,212,0.05); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(6,182,212,0.55); box-shadow:0 0 70px rgba(6,182,212,0.25), inset 0 1px 0 rgba(255,255,255,0.15), 0 32px 80px rgba(0,0,0,0.5);">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#67e8f9; padding:5px 11px; border-radius:999px; border:1px solid rgba(6,182,212,0.4); background:rgba(6,182,212,0.12);">Plataforma Oficial / WebGL &amp; 3D</span>
-            <span style="display:inline-flex; align-items:center; gap:7px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#4ade80; padding:5px 11px; border-radius:999px; border:1px solid rgba(74,222,128,0.3); background:rgba(74,222,128,0.08);"><span style="width:6px; height:6px; border-radius:50%; background:#4ade80;"></span>En producción</span>
-          </div>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,240px), 1fr)); gap:20px; align-items:center;">
-            <div style="display:flex; flex-direction:column; gap:12px;">
-              <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(22px,2.4vw,30px); letter-spacing:-0.02em; margin:0; color:#ffffff; line-height:1.15;">Fondas de Mi Pueblo Antioqueño <span style="color:#52525b; font-weight:400; font-size:0.65em;">2026</span></h3>
-              <a href="https://fondasdemipuebloantioqueno.com.co" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#67e8f9; display:inline-flex; align-items:center; gap:6px; align-self:flex-start; transition:all .25s ease;" style-hover="text-shadow:0 0 14px rgba(6,182,212,0.8);">fondasdemipuebloantioqueno.com.co ↗</a>
-              <p style="margin:0; font-size:15px; line-height:1.7; color:#a1a1aa; font-weight:300; text-wrap:pretty;">Desarrollo frontend SPA completo. Mapa 3D interactivo de Antioquia con D3-geo y Three.js, scroll inmersivo suavizado con GSAP (ScrollTrigger &amp; ScrollSmoother), arquitectura bilingüe (ES/EN) con LanguageContext y SEO técnico avanzado.</p>
-            </div>
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,100px), 1fr)); gap:10px;">
-              <div style="min-width:0; padding:14px 12px; border-radius:14px; border:1px solid rgba(255,255,255,0.1); background:linear-gradient(145deg, rgba(255,255,255,0.045), rgba(0,0,0,0.5)); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);">
-                <div style="font-family:'Space Grotesk',sans-serif; font-size:clamp(19px,2vw,25px); font-weight:700; color:#ffffff;">+60.000</div>
-                <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#71717a; margin-top:5px; line-height:1.4;">Asistentes proyectados · Feria de las Flores</div>
-              </div>
-              <div style="min-width:0; padding:14px 12px; border-radius:14px; border:1px solid rgba(255,255,255,0.1); background:linear-gradient(145deg, rgba(255,255,255,0.045), rgba(0,0,0,0.5)); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);">
-                <div style="font-family:'Space Grotesk',sans-serif; font-size:clamp(19px,2vw,25px); font-weight:700; color:#ffffff;">125</div>
-                <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#71717a; margin-top:5px; line-height:1.4;">Municipios renderizados en 3D</div>
-              </div>
-              <div style="min-width:0; padding:14px 12px; border-radius:14px; border:1px solid rgba(255,255,255,0.1); background:linear-gradient(145deg, rgba(255,255,255,0.045), rgba(0,0,0,0.5)); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);">
-                <div style="font-family:'Space Grotesk',sans-serif; font-size:clamp(19px,2vw,25px); font-weight:700; color:#ffffff;">18+</div>
-                <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#71717a; margin-top:5px; line-height:1.4;">Rutas i18n</div>
-              </div>
-              <div style="min-width:0; padding:14px 12px; border-radius:14px; border:1px solid rgba(6,182,212,0.25); background:rgba(6,182,212,0.07);">
-                <div style="font-family:'Space Grotesk',sans-serif; font-size:clamp(19px,2vw,25px); font-weight:700; color:#22d3ee;">+151%</div>
-                <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#71717a; margin-top:5px; line-height:1.4;">Crecimiento de visitas · primeras semanas</div>
-              </div>
-            </div>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:7px;">
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">React 19</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Vite 8</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Three.js</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">D3-geo</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">GSAP 3</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">React Router 7</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Vercel</span>
-          </div>
-        </article>
-
-        <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:stretch;">
-
-        <article data-reveal="" style="flex:1 1 min(100%, 230px); min-width:0; display:flex; flex-direction:column; gap:16px; padding:clamp(20px,2vw,26px); border-radius:24px; border:1px solid rgba(255,255,255,0.12); background:linear-gradient(145deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015)); backdrop-filter:blur(28px) saturate(1.3); -webkit-backdrop-filter:blur(28px) saturate(1.3); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 24px 64px rgba(0,0,0,0.55); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.55); box-shadow:0 0 60px rgba(139,92,246,0.3), inset 0 1px 0 rgba(255,255,255,0.14), 0 24px 64px rgba(0,0,0,0.5);">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:#d4d4d8; padding:5px 10px; border-radius:999px; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.05);">Sitio Comercial</span>
-            <span style="display:inline-flex; align-items:center; gap:6px; font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#4ade80;"><span style="width:6px; height:6px; border-radius:50%; background:#4ade80;"></span>En producción</span>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(20px,2vw,26px); letter-spacing:-0.02em; margin:0; color:#ffffff;">ViveStone <span style="color:#52525b; font-weight:400; font-size:0.62em;">2025</span></h3>
-            <a href="https://www.vivestonesas.com" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#c4b5fd; align-self:flex-start; transition:all .25s ease;" style-hover="text-shadow:0 0 14px rgba(139,92,246,0.8);">vivestonesas.com ↗</a>
-            <p style="margin:0; font-size:14.5px; line-height:1.65; color:#a1a1aa; font-weight:300; text-wrap:pretty;">Plataforma corporativa premium para distribuidora de cuarzos y sinterizados en Medellín/Colombia. Catálogo interactivo filtrable, galería de proyectos, API REST propia y persistencia de datos/cotizaciones.</p>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:auto;">
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Next.js</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">React</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">TypeScript</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Tailwind CSS</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">API Routes</span>
-          </div>
-        </article>
-
-        <article id="ciberseguridad" data-reveal="" style="flex:1 1 min(100%, 230px); min-width:0; display:flex; flex-direction:column; gap:16px; padding:clamp(20px,2vw,26px); border-radius:24px; border:1px solid rgba(255,255,255,0.12); background:linear-gradient(160deg, rgba(6,182,212,0.1), rgba(255,255,255,0.02) 50%, rgba(7,7,9,0.6) 100%); backdrop-filter:blur(28px) saturate(1.3); -webkit-backdrop-filter:blur(28px) saturate(1.3); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 24px 64px rgba(0,0,0,0.55), 0 0 0 1px rgba(6,182,212,0.04); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(6,182,212,0.5); box-shadow:0 0 60px rgba(6,182,212,0.22), inset 0 1px 0 rgba(255,255,255,0.14), 0 24px 64px rgba(0,0,0,0.5);">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:#67e8f9; padding:5px 10px; border-radius:999px; border:1px solid rgba(6,182,212,0.35); background:rgba(6,182,212,0.1);">Infraestructura &amp; Ciberseguridad</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#71717a;">2026</span>
-          </div>
-          <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(18px,1.8vw,23px); letter-spacing:-0.015em; margin:0; color:#ffffff; line-height:1.25;">Asesorías Jurídicas Integrales S.A.S — Red LAN &amp; ISO/IEC 27001:2022</h3>
-          <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px;">
-            <div style="min-width:0; padding:11px 9px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); background:rgba(3,7,18,0.6);">
-              <div style="font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:700; color:#ffffff;">8</div>
-              <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#71717a; margin-top:4px; line-height:1.35;">Nodos LAN privados</div>
-            </div>
-            <div style="min-width:0; padding:11px 9px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); background:rgba(3,7,18,0.6);">
-              <div style="font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:700; color:#ffffff;">8</div>
-              <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#71717a; margin-top:4px; line-height:1.35;">Controles ISO aplicados</div>
-            </div>
-            <div style="min-width:0; padding:11px 9px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); background:rgba(3,7,18,0.6);">
-              <div style="font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:700; color:#ffffff;">100%</div>
-              <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#71717a; margin-top:4px; line-height:1.35;">Cifrado BitLocker + SMB</div>
-            </div>
-          </div>
-          <p style="margin:0; font-size:14.5px; line-height:1.65; color:#a1a1aa; font-weight:300; text-wrap:pretty;">Diseño e implementación de red LAN privada cerrada (TCP/IPv4 fijo, monitoreo Veyon). Hardening de sistemas, cifrado BitLocker/SMB, bloqueo de USB via GPO, y documentación técnica oficial de cumplimiento (ISO-INV-001, ISO-CON-003, ISO-MED-002, ISO-REG-005).</p>
-          <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:auto;">
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">ISO/IEC 27001:2022</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">BitLocker</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">SMB Cifrado</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">GPO</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Veyon</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Networking TCP/IP</span>
-          </div>
-        </article>
-
-        </div>
-        </div>
-
+      <div class="about-stats" data-rev>
+        <div class="stat"><b>2026</b><span data-i18n="sFounder">Founder FlowsFy</span></div>
+        <div class="stat"><b>5+</b><span data-i18n="sProjects">proyectos en prod</span></div>
+        <div class="stat"><b>12+</b><span data-i18n="sStacks">stacks dominados</span></div>
+        <div class="stat"><b>24h</b><span data-i18n="sReply">tiempo respuesta</span></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="habilidades" style="padding:clamp(40px,7vh,80px) 0; border-top:1px solid rgba(255,255,255,0.07);">
-      <div data-reveal="" style="display:flex; flex-direction:column; gap:12px; margin-bottom:32px;">
-        <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent);">03 · Habilidades y tecnologías</span>
-        <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(28px,3.6vw,44px); line-height:1.1; letter-spacing:-0.02em; margin:0; color:#fafafa;">Stack completo, de la infraestructura al pixel</h2>
-      </div>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,250px), 1fr)); gap:16px;">
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="prompt" data-rev><span class="u">emmanuel</span>@<span class="p">soykzeta</span>:~$ <span class="c">ls -la ./projects</span></p>
+    <h2 data-rev><span class="brk">#</span> <span data-i18n="projTitle">Proyectos destacados</span></h2>
+    <div class="proj-grid">
 
-        <div data-reveal="" style="display:flex; flex-direction:column; gap:16px; padding:26px; border-radius:22px; border:1px solid rgba(255,255,255,0.11); background:linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)); backdrop-filter:blur(24px) saturate(1.3); -webkit-backdrop-filter:blur(24px) saturate(1.3); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 20px 56px rgba(0,0,0,0.5); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 50px rgba(139,92,246,0.25), inset 0 1px 0 rgba(255,255,255,0.14), 0 20px 56px rgba(0,0,0,0.45);">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span style="width:8px; height:8px; border-radius:2px; background:var(--accent); box-shadow:0 0 12px rgba(139,92,246,0.9);"></span>
-            <h3 style="font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600; margin:0; color:#fafafa;">Backend &amp; Cloud</h3>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:7px;">
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Node.js</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Express</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">TypeScript</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Java</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Spring Boot</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Prisma ORM</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">BullMQ</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Redis</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">PostgreSQL</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">MongoDB</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">SQL Server</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Firebase</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Docker</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Docker Compose</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">AWS EC2</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Azure</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Nginx</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Certbot SSL</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Vercel</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Railway</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">JWT</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Webhooks</span>
+      <!-- FlowsFy -->
+      <article class="proj feat" data-rev>
+        <div class="proj-top"><span>~/</span><span class="fname">flowsfy.saas</span><span class="badge dev" data-i18n="bDev">en desarrollo</span></div>
+        <div class="proj-body">
+          <h3>FlowsFy <span class="yr">2026</span></h3>
+          <p data-i18n="pFlowsfy">Plataforma SaaS multitenant con IA para tiendas físicas. Bot de WhatsApp con Anthropic Claude API que gestiona ventas, pedidos e inventario en lenguaje natural. Colas asíncronas BullMQ + Redis, pasarela Wompi y Facturación Electrónica DIAN. Backend en AWS EC2 con Docker Compose, Nginx y SSL.</p>
+          <div class="tags">
+            <span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">PostgreSQL</span><span class="tag">Prisma</span><span class="tag">Redis</span><span class="tag">BullMQ</span><span class="tag ai">Claude API</span><span class="tag">Wompi</span><span class="tag">AWS EC2</span><span class="tag">Docker</span><span class="tag">Nginx</span>
           </div>
         </div>
+      </article>
 
-        <div data-reveal="" style="display:flex; flex-direction:column; gap:16px; padding:26px; border-radius:22px; border:1px solid rgba(255,255,255,0.11); background:linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)); backdrop-filter:blur(24px) saturate(1.3); -webkit-backdrop-filter:blur(24px) saturate(1.3); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 20px 56px rgba(0,0,0,0.5); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 50px rgba(139,92,246,0.25), inset 0 1px 0 rgba(255,255,255,0.14), 0 20px 56px rgba(0,0,0,0.45);">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span style="width:8px; height:8px; border-radius:2px; background:var(--cyan); box-shadow:0 0 12px rgba(6,182,212,0.9);"></span>
-            <h3 style="font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600; margin:0; color:#fafafa;">Frontend &amp; 3D</h3>
+      <!-- Fondas -->
+      <article class="proj" data-rev>
+        <div class="proj-top"><span>~/</span><span class="fname">fondas.web</span><span class="badge live" data-i18n="bLive">en producción</span></div>
+        <div class="proj-body">
+          <h3>Fondas de Mi Pueblo <span class="yr">2026</span></h3>
+          <a class="proj-link" href="https://fondasdemipuebloantioqueno.com.co" target="_blank" rel="noopener">fondasdemipuebloantioqueno.com.co ↗</a>
+          <p data-i18n="pFondas">Frontend SPA. Mapa 3D interactivo de Antioquia con D3-geo y Three.js, scroll inmersivo con GSAP, arquitectura bilingüe (ES/EN) y SEO técnico. Sitio oficial de la Feria de las Flores.</p>
+          <div class="proj-stats">
+            <div><b>+60k</b><span data-i18n="psAttend">asistentes</span></div>
+            <div><b>125</b><span data-i18n="psMuni">municipios 3D</span></div>
+            <div class="hot"><b>+151%</b><span data-i18n="psGrowth">tráfico · 1as semanas</span></div>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:7px;">
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">React 19</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Next.js</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Vite</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Vue.js</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Tailwind CSS</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Three.js</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">D3-geo</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">GSAP 3</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Framer Motion</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">shadcn/ui</span>
+          <div class="tags">
+            <span class="tag">React 19</span><span class="tag">Vite</span><span class="tag">Three.js</span><span class="tag">D3-geo</span><span class="tag">GSAP 3</span><span class="tag">Vercel</span>
           </div>
         </div>
+      </article>
 
-        <div data-reveal="" style="display:flex; flex-direction:column; gap:16px; padding:26px; border-radius:22px; border:1px solid rgba(255,255,255,0.11); background:linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)); backdrop-filter:blur(24px) saturate(1.3); -webkit-backdrop-filter:blur(24px) saturate(1.3); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 20px 56px rgba(0,0,0,0.5); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 50px rgba(139,92,246,0.25), inset 0 1px 0 rgba(255,255,255,0.14), 0 20px 56px rgba(0,0,0,0.45);">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span style="width:8px; height:8px; border-radius:2px; background:#a78bfa; box-shadow:0 0 12px rgba(167,139,250,0.9);"></span>
-            <h3 style="font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600; margin:0; color:#fafafa;">IA &amp; Integraciones</h3>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:7px;">
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Anthropic Claude API</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Meta WhatsApp Cloud API</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Wompi</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Resend</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">REST APIs</span>
+      <!-- ViveStone -->
+      <article class="proj" data-rev>
+        <div class="proj-top"><span>~/</span><span class="fname">vivestone.web</span><span class="badge live" data-i18n="bLive2">en producción</span></div>
+        <div class="proj-body">
+          <h3>ViveStone <span class="yr">2025</span></h3>
+          <a class="proj-link" href="https://www.vivestonesas.com" target="_blank" rel="noopener">vivestonesas.com ↗</a>
+          <p data-i18n="pVivestone">Plataforma corporativa premium para distribuidora de cuarzos. Catálogo interactivo filtrable, galería de proyectos, API REST propia y persistencia de cotizaciones.</p>
+          <div class="tags">
+            <span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span><span class="tag">API REST</span>
           </div>
         </div>
+      </article>
 
-        <div data-reveal="" style="display:flex; flex-direction:column; gap:16px; padding:26px; border-radius:22px; border:1px solid rgba(255,255,255,0.11); background:linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)); backdrop-filter:blur(24px) saturate(1.3); -webkit-backdrop-filter:blur(24px) saturate(1.3); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 20px 56px rgba(0,0,0,0.5); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 50px rgba(139,92,246,0.25), inset 0 1px 0 rgba(255,255,255,0.14), 0 20px 56px rgba(0,0,0,0.45);">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span style="width:8px; height:8px; border-radius:2px; background:#fb923c; box-shadow:0 0 12px rgba(251,146,60,0.9);"></span>
-            <h3 style="font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600; margin:0; color:#fafafa;">Mobile</h3>
+      <!-- Ciberseguridad -->
+      <article class="proj" data-rev id="security">
+        <div class="proj-top"><span>~/</span><span class="fname">iso27001.infra</span><span class="badge" style="color:var(--cyan);border:1px solid rgba(54,240,212,0.4);background:rgba(54,240,212,0.1);">2026</span></div>
+        <div class="proj-body">
+          <h3 style="font-size:19px;">Asesorías Jurídicas — LAN & ISO 27001</h3>
+          <p data-i18n="pIso">Diseño e implementación de red LAN privada cerrada (TCP/IPv4 fijo, Veyon). Hardening de sistemas, cifrado BitLocker/SMB, bloqueo de USB vía GPO y documentación oficial de cumplimiento ISO/IEC 27001:2022.</p>
+          <div class="proj-stats">
+            <div><b>8</b><span data-i18n="psNodes">nodos LAN</span></div>
+            <div><b>8</b><span data-i18n="psCtrl">controles ISO</span></div>
+            <div><b>100%</b><span data-i18n="psEnc">cifrado</span></div>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:7px;">
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(251,146,60,0.5); color:#ffffff;">React Native</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(251,146,60,0.5); color:#ffffff;">Expo</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(251,146,60,0.5); color:#ffffff;">Firebase</span>
+          <div class="tags">
+            <span class="tag">ISO 27001</span><span class="tag">BitLocker</span><span class="tag">SMB</span><span class="tag">GPO</span><span class="tag">Veyon</span><span class="tag">TCP/IP</span>
           </div>
         </div>
+      </article>
 
-        <div data-reveal="" style="display:flex; flex-direction:column; gap:16px; padding:26px; border-radius:22px; border:1px solid rgba(255,255,255,0.11); background:linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)); backdrop-filter:blur(24px) saturate(1.3); -webkit-backdrop-filter:blur(24px) saturate(1.3); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 20px 56px rgba(0,0,0,0.5); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 50px rgba(139,92,246,0.25), inset 0 1px 0 rgba(255,255,255,0.14), 0 20px 56px rgba(0,0,0,0.45);">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span style="width:8px; height:8px; border-radius:2px; background:#22d3ee; box-shadow:0 0 12px rgba(34,211,238,0.9);"></span>
-            <h3 style="font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600; margin:0; color:#fafafa;">Ciberseguridad &amp; Herramientas</h3>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:7px;">
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">ISO/IEC 27001:2022</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">BitLocker</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Hardening GPO</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Cypress</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Selenium</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Postman</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">TestRail</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Git/GitHub</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Scrum</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Kanban</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Jira</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Power BI</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">PySpark</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Cursor</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Claude Code</span>
-          </div>
-        </div>
+    </div>
+  </section>
 
-      </div>
-    </section>
-
-    <section id="contacto" data-reveal="" style="padding:clamp(40px,7vh,80px) 0;">
-      <div style="position:relative; border-radius:28px; border:1px solid rgba(139,92,246,0.35); background:linear-gradient(150deg, rgba(124,58,237,0.18), rgba(255,255,255,0.03) 45%, rgba(3,7,18,0.8) 100%); backdrop-filter:blur(32px) saturate(1.5); -webkit-backdrop-filter:blur(32px) saturate(1.5); box-shadow:inset 0 1px 0 rgba(255,255,255,0.14), 0 0 80px rgba(139,92,246,0.25), 0 40px 100px rgba(0,0,0,0.65); overflow:hidden;">
-        <div style="display:flex; align-items:center; gap:8px; padding:12px 20px; border-bottom:1px solid rgba(255,255,255,0.08); background:rgba(0,0,0,0.5); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);">
-          <span style="width:10px; height:10px; border-radius:50%; background:#ef4444; opacity:.8;"></span>
-          <span style="width:10px; height:10px; border-radius:50%; background:#fbbf24; opacity:.8;"></span>
-          <span style="width:10px; height:10px; border-radius:50%; background:#4ade80; opacity:.8;"></span>
-          <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#71717a; margin-left:10px;">~/contacto — emmanuel@medellin</span>
-        </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,280px), 1fr)); gap:clamp(24px,3vw,44px); padding:clamp(24px,3.4vw,44px);">
-          <div style="display:flex; flex-direction:column; gap:16px;">
-            <div style="font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#4ade80;">$ whoami<span style="display:inline-block; width:8px; height:14px; background:#4ade80; margin-left:6px; vertical-align:-2px; animation:caret 1.1s step-end infinite;"></span></div>
-            <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(26px,3.4vw,40px); line-height:1.1; letter-spacing:-0.025em; margin:0; color:#ffffff;">Hablemos de tu próximo producto</h2>
-            <p style="margin:0; font-size:15.5px; line-height:1.7; color:#a1a1aa; font-weight:300; max-width:46ch; text-wrap:pretty;">Disponible para roles remotos y desarrollo de software de alto impacto. Respondo en menos de 24 horas.</p>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <a href="mailto:emmanuelville@hotmail.com" style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 20px; border-radius:16px; border:1px solid rgba(255,255,255,0.11); background:linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08); color:#e4e4e7; transition:all .3s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 40px rgba(139,92,246,0.2), inset 0 1px 0 rgba(255,255,255,0.1); transform:translateX(4px); color:#ffffff;">
-              <span style="display:flex; flex-direction:column; gap:3px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#71717a;">Email</span><span style="font-size:14.5px;">emmanuelville@hotmail.com</span></span>
-              <span style="font-family:'JetBrains Mono',monospace; color:#a78bfa;">→</span>
-            </a>
-            <a href="https://www.linkedin.com/in/villegas-emmanuel31/" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 20px; border-radius:16px; border:1px solid rgba(255,255,255,0.11); background:linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08); color:#e4e4e7; transition:all .3s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 40px rgba(139,92,246,0.2), inset 0 1px 0 rgba(255,255,255,0.1); transform:translateX(4px); color:#ffffff;">
-              <span style="display:flex; flex-direction:column; gap:3px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#71717a;">LinkedIn</span><span style="font-size:14.5px;">villegas-emmanuel31</span></span>
-              <span style="font-family:'JetBrains Mono',monospace; color:#a78bfa;">↗</span>
-            </a>
-            <a href="https://github.com/SoyKzeta" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; border-radius:14px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.03); color:#e4e4e7; transition:all .3s ease;" style-hover="border-color:rgba(6,182,212,0.5); box-shadow:0 0 25px rgba(6,182,212,0.2); transform:translateX(3px); color:#ffffff;">
-              <span style="display:flex; flex-direction:column; gap:3px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#71717a;">GitHub</span><span style="font-size:14.5px;">SoyKzeta</span></span>
-              <span style="font-family:'JetBrains Mono',monospace; color:#67e8f9;">↗</span>
-            </a>
-          </div>
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="prompt" data-rev><span class="u">emmanuel</span>@<span class="p">soykzeta</span>:~$ <span class="c">cat skills.json</span></p>
+    <h2 data-rev><span class="brk">#</span> <span data-i18n="skillsTitle">Stack técnico</span></h2>
+    <div class="skills-grid">
+      <div class="card skblock" data-rev>
+        <p class="skhead">backend_cloud</p>
+        <div class="skills-list">
+          <span class="skill">Node.js</span><span class="skill">Express</span><span class="skill">TypeScript</span><span class="skill">Java</span><span class="skill">Spring Boot</span><span class="skill">Prisma</span><span class="skill">BullMQ</span><span class="skill">Redis</span><span class="skill">PostgreSQL</span><span class="skill">MongoDB</span><span class="skill">SQL Server</span><span class="skill">Docker</span><span class="skill">AWS EC2</span><span class="skill">Azure</span><span class="skill">Nginx</span><span class="skill">Vercel</span><span class="skill">JWT</span>
         </div>
       </div>
-    </section>
-
-    <footer style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding:28px 0 40px; border-top:1px solid rgba(255,255,255,0.09); margin-top:8px;">
-      <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#52525b;">© 2026 Emmanuel Villegas Urrea · Medellín, Colombia.</span>
-      <div style="display:flex; align-items:center; gap:18px;">
-        <a href="https://github.com/SoyKzeta" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#71717a; transition:color .25s ease;" style-hover="color:#c4b5fd;">GitHub</a>
-        <a href="https://www.linkedin.com/in/villegas-emmanuel31/" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#71717a; transition:color .25s ease;" style-hover="color:#c4b5fd;">LinkedIn</a>
-        <a href="#top" style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#71717a; transition:color .25s ease;" style-hover="color:#c4b5fd;">Volver arriba ↑</a>
+      <div class="card skblock" data-rev>
+        <p class="skhead">frontend_3d</p>
+        <div class="skills-list">
+          <span class="skill">React 19</span><span class="skill">Next.js</span><span class="skill">Vite</span><span class="skill">Vue.js</span><span class="skill">Tailwind CSS</span><span class="skill">Three.js</span><span class="skill">D3-geo</span><span class="skill">GSAP 3</span><span class="skill">Framer Motion</span><span class="skill">shadcn/ui</span>
+        </div>
       </div>
-    </footer>
+      <div class="card skblock" data-rev>
+        <p class="skhead">ai_integrations</p>
+        <div class="skills-list">
+          <span class="skill">Claude API</span><span class="skill">WhatsApp Cloud API</span><span class="skill">Wompi</span><span class="skill">Resend</span><span class="skill">REST APIs</span><span class="skill">Webhooks</span>
+        </div>
+      </div>
+      <div class="card skblock" data-rev>
+        <p class="skhead">mobile</p>
+        <div class="skills-list">
+          <span class="skill">React Native</span><span class="skill">Expo</span><span class="skill">Firebase</span>
+        </div>
+      </div>
+      <div class="card skblock" data-rev>
+        <p class="skhead">security_devops</p>
+        <div class="skills-list">
+          <span class="skill">ISO 27001</span><span class="skill">BitLocker</span><span class="skill">GPO</span><span class="skill">Git/GitHub</span><span class="skill">Docker Compose</span><span class="skill">Certbot</span>
+        </div>
+      </div>
+      <div class="card skblock" data-rev>
+        <p class="skhead">testing_data_tools</p>
+        <div class="skills-list">
+          <span class="skill">Cypress</span><span class="skill">Selenium</span><span class="skill">Postman</span><span class="skill">TestRail</span><span class="skill">PySpark</span><span class="skill">Power BI</span><span class="skill">Scrum</span><span class="skill">Kanban</span><span class="skill">Jira</span><span class="skill">Cursor</span><span class="skill">Claude Code</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  </main>
-</div>
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="prompt" data-rev><span class="u">emmanuel</span>@<span class="p">soykzeta</span>:~$ <span class="c">./contact.sh</span></p>
+    <div class="contact-term" data-rev>
+      <div class="hero-bar">
+        <span class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></span>
+        <span class="t">— contact — emmanuel@soykzeta —</span>
+      </div>
+      <div class="contact-body">
+        <h2 data-i18n="contactTitle">¿Hablamos de tu próximo producto?</h2>
+        <p style="color:var(--text);margin:0;" data-i18n="contactText">Disponible para roles remotos y desarrollo de software de alto impacto. Respondo en menos de 24 horas.</p>
+        <div class="contact-links">
+          <a class="clink" href="mailto:emmanuelville@hotmail.com">
+            <span><span class="k">email</span><span class="v">emmanuelville@hotmail.com</span></span><span class="arr">→</span>
+          </a>
+          <a class="clink" href="https://www.linkedin.com/in/villegas-emmanuel31/" target="_blank" rel="noopener">
+            <span><span class="k">linkedin</span><span class="v">villegas-emmanuel31</span></span><span class="arr">↗</span>
+          </a>
+          <a class="clink" href="https://github.com/SoyKzeta" target="_blank" rel="noopener">
+            <span><span class="k">github</span><span class="v">SoyKzeta</span></span><span class="arr">↗</span>
+          </a>
+          <a class="clink" href="./Emmanuel_Villegas_EN.pdf" download="Emmanuel_Villegas_EN.pdf">
+            <span><span class="k">resume</span><span class="v" data-i18n="cDownload">descargar CV.pdf</span></span><span class="arr">↓</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#8b5cf6&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#8b5cf6&quot;,&quot;#06b6d4&quot;,&quot;#e11d48&quot;,&quot;#22c55e&quot;],&quot;section&quot;:&quot;Tema&quot;},&quot;showGrid&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Tema&quot;},&quot;revealOnScroll&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Animación&quot;}}">
-class Component extends DCLogic {
-  componentDidMount() { this.applyTheme(); this.setupReveal(); this.setupI18n(); }
-  componentDidUpdate() { this.applyTheme(); }
-  componentWillUnmount() { if (this.io) this.io.disconnect(); }
+  <footer>
+    <p>© 2026 Emmanuel Villegas Urrea · Medellín, Colombia</p>
+    <p style="margin-top:8px;">
+      <a href="https://github.com/SoyKzeta" target="_blank" rel="noopener">github</a>
+      <a href="https://www.linkedin.com/in/villegas-emmanuel31/" target="_blank" rel="noopener">linkedin</a>
+      <a href="#top" data-i18n="fTop">volver arriba ↑</a>
+    </p>
+  </footer>
 
-  applyTheme() {
-    const r = document.documentElement.style;
-    const accent = this.props.accent || '#8b5cf6';
-    r.setProperty('--accent', accent);
-    r.setProperty('--accent-deep', this.shade(accent, -0.18));
-    const grid = document.getElementById('gridLayer');
-    if (grid) grid.style.opacity = (this.props.showGrid ?? true) ? '1' : '0';
+</main>
+
+<script>
+// ---------- i18n ----------
+var I18N={
+  es:{
+    cv:"./cv.pdf", heroDesc:'Arquitectura de software escalable, interfaces <span class="hl">3D/WebGL</span> inmersivas, integraciones de <span class="hl">IA (Anthropic Claude)</span>, APIs de pago y ciberseguridad/infraestructura bajo <span class="hl">ISO 27001</span>.',
+    ctaView:"$ ver proyectos →", ctaContact:"$ contactar",
+    mProjects:"proyectos destacados", mMuni:"municipios en 3D", mGrowth:"crecimiento de tráfico", mIso:"controles ISO",
+    aboutTitle:"Sobre mí", aboutRole:"// Full-Stack Developer & SaaS Founder — Medellín, Colombia",
+    aboutText:"Construyo producto de punta a punta: arquitectura backend con colas asíncronas y bases de datos relacionales, interfaces inmersivas en 3D/WebGL, e integraciones de IA y pagos en producción. Fundador y único desarrollador de FlowsFy, un SaaS multitenant con IA para tiendas físicas. También trabajo infraestructura y ciberseguridad bajo ISO/IEC 27001:2022.",
+    aboutEdu:"// Ing. de Software — Tecnológico de Antioquia (en curso, 2027) · ES nativo / EN B1",
+    sFounder:"Founder FlowsFy", sProjects:"proyectos en prod", sStacks:"stacks dominados", sReply:"tiempo respuesta",
+    projTitle:"Proyectos destacados", bDev:"en desarrollo", bLive:"en producción", bLive2:"en producción",
+    pFlowsfy:"Plataforma SaaS multitenant con IA para tiendas físicas. Bot de WhatsApp con Anthropic Claude API que gestiona ventas, pedidos e inventario en lenguaje natural. Colas asíncronas BullMQ + Redis, pasarela Wompi y Facturación Electrónica DIAN. Backend en AWS EC2 con Docker Compose, Nginx y SSL.",
+    pFondas:"Frontend SPA. Mapa 3D interactivo de Antioquia con D3-geo y Three.js, scroll inmersivo con GSAP, arquitectura bilingüe (ES/EN) y SEO técnico. Sitio oficial de la Feria de las Flores.",
+    psAttend:"asistentes", psMuni:"municipios 3D", psGrowth:"tráfico · 1as semanas",
+    pVivestone:"Plataforma corporativa premium para distribuidora de cuarzos. Catálogo interactivo filtrable, galería de proyectos, API REST propia y persistencia de cotizaciones.",
+    pIso:"Diseño e implementación de red LAN privada cerrada (TCP/IPv4 fijo, Veyon). Hardening de sistemas, cifrado BitLocker/SMB, bloqueo de USB vía GPO y documentación oficial de cumplimiento ISO/IEC 27001:2022.",
+    psNodes:"nodos LAN", psCtrl:"controles ISO", psEnc:"cifrado",
+    skillsTitle:"Stack técnico",
+    contactTitle:"¿Hablamos de tu próximo producto?", contactText:"Disponible para roles remotos y desarrollo de software de alto impacto. Respondo en menos de 24 horas.",
+    cDownload:"descargar CV.pdf", fTop:"volver arriba ↑"
+  },
+  en:{
+    cv:"./cv.pdf", heroDesc:'Scalable software architecture, immersive <span class="hl">3D/WebGL</span> interfaces, <span class="hl">AI (Anthropic Claude)</span> integrations, payment APIs, and cybersecurity/infrastructure under <span class="hl">ISO 27001</span>.',
+    ctaView:"$ view projects →", ctaContact:"$ get in touch",
+    mProjects:"featured projects", mMuni:"municipalities in 3D", mGrowth:"traffic growth", mIso:"ISO controls",
+    aboutTitle:"About me", aboutRole:"// Full-Stack Developer & SaaS Founder — Medellín, Colombia",
+    aboutText:"I build products end to end: backend architecture with async queues and relational databases, immersive 3D/WebGL interfaces, and AI and payment integrations in production. Founder and sole developer of FlowsFy, an AI-powered multitenant SaaS for physical retail stores. I also work on infrastructure and cybersecurity under ISO/IEC 27001:2022.",
+    aboutEdu:"// B.S. Software Engineering — Tecnológico de Antioquia (in progress, 2027) · ES native / EN B1",
+    sFounder:"FlowsFy Founder", sProjects:"projects in prod", sStacks:"stacks mastered", sReply:"reply time",
+    projTitle:"Featured projects", bDev:"in progress", bLive:"in production", bLive2:"in production",
+    pFlowsfy:"AI-powered multitenant SaaS for physical retail stores. WhatsApp bot powered by the Anthropic Claude API that handles sales, orders, and inventory in natural language. BullMQ + Redis async queues, the Wompi gateway, and DIAN e-invoicing. Backend on AWS EC2 with Docker Compose, Nginx, and SSL.",
+    pFondas:"SPA frontend. Interactive 3D map of Antioquia with D3-geo and Three.js, immersive GSAP scrolling, bilingual (ES/EN) architecture, and technical SEO. Official site for the Feria de las Flores.",
+    psAttend:"attendees", psMuni:"municipalities 3D", psGrowth:"traffic · first weeks",
+    pVivestone:"Premium corporate platform for a quartz distributor. Filterable interactive catalog, project gallery, custom REST API, and quote persistence.",
+    pIso:"Design and rollout of a closed private LAN (fixed TCP/IPv4, Veyon). System hardening, BitLocker/SMB encryption, USB blocking via GPO, and official ISO/IEC 27001:2022 compliance documentation.",
+    psNodes:"LAN nodes", psCtrl:"ISO controls", psEnc:"encryption",
+    skillsTitle:"Tech stack",
+    contactTitle:"Let's talk about your next product?", contactText:"Available for remote roles and high-impact software development. I reply within 24 hours.",
+    cDownload:"download CV.pdf", fTop:"back to top ↑"
   }
-
-  shade(hex, amt) {
-    const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-    if (!m) return hex;
-    const c = [1, 2, 3].map(i => {
-      let v = parseInt(m[i], 16) + Math.round(255 * amt);
-      return Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0');
-    });
-    return '#' + c.join('');
-  }
-
-  setupReveal() {
-    if (this.props.revealOnScroll === false) return;
-    const els = Array.from(document.querySelectorAll('[data-reveal]'));
-    if (!els.length || !('IntersectionObserver' in window)) return;
-    els.forEach(el => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(22px)';
-      el.style.transition = 'opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1)';
-    });
-    this.io = new IntersectionObserver((entries) => {
-      entries.forEach((e, i) => {
-        if (!e.isIntersecting) return;
-        const el = e.target;
-        setTimeout(() => { el.style.opacity = '1'; el.style.transform = 'none'; }, i * 70);
-        this.io.unobserve(el);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    els.forEach(el => this.io.observe(el));
-  }
-
-  setupI18n() {
-    // Diccionario español -> inglés (clave = texto exacto renderizado en ES)
-    const dict = {
-      // Navegación / CTA
-      'Sobre mí': 'About',
-      'Proyectos': 'Projects',
-      'Ciberseguridad': 'Cybersecurity',
-      'Habilidades': 'Skills',
-      'Contacto': 'Contact',
-      'Descargar CV': 'Download CV',
-      // Hero
-      'Disponible para roles remotos y desarrollo de software de alto impacto': 'Available for remote roles & high-impact software development',
-      'Ingeniero Full-Stack & Fundador de SaaS': 'Full-Stack Engineer & SaaS Founder',
-      'Especialista en arquitectura de software escalable, interfaces 3D/WebGL inmersivas, integraciones de IA (Anthropic Claude), APIs de pago y ciberseguridad/infraestructura.': 'Specialist in scalable software architecture, immersive 3D/WebGL interfaces, AI integrations (Anthropic Claude), payment APIs, and cybersecurity/infrastructure.',
-      'Ver Proyectos': 'View Projects',
-      'Contactar': 'Get in touch',
-      // Sobre mí
-      '01 · Sobre mí': '01 · About',
-      'Ingeniero de software y fundador SaaS en Medellín.': 'Software engineer and SaaS founder in Medellín.',
-      'Construyo producto de punta a punta: arquitectura backend con colas asíncronas y bases de datos relacionales, interfaces inmersivas en 3D/WebGL, e integraciones de IA y pagos en producción. Trabajo también en infraestructura y ciberseguridad bajo ISO/IEC 27001:2022.': 'I build products end to end: backend architecture with async queues and relational databases, immersive 3D/WebGL interfaces, and AI and payment integrations in production. I also work on infrastructure and cybersecurity under ISO/IEC 27001:2022.',
-      'Proyectos destacados': 'Featured projects',
-      'Municipios en 3D': 'Municipalities in 3D',
-      'Controles ISO aplicados': 'ISO controls applied',
-      // Proyectos
-      '02 · Proyectos destacados': '02 · Featured projects',
-      'Trabajo en producción y en desarrollo': 'Work in production and in progress',
-      'SaaS con IA / Multitenant': 'AI SaaS / Multitenant',
-      'En desarrollo': 'In progress',
-      'En producción': 'In production',
-      'Plataforma SaaS multitenant. Bot de WhatsApp con Anthropic Claude API que gestiona ventas, pedidos e inventario en lenguaje natural. Arquitectura con colas asíncronas BullMQ + Redis, pasarela Wompi y Facturación Electrónica DIAN.': 'Multitenant SaaS platform. WhatsApp bot powered by the Anthropic Claude API that handles sales, orders, and inventory in natural language. Architecture with BullMQ + Redis async queues, the Wompi payment gateway, and DIAN electronic invoicing.',
-      'Cliente · WhatsApp': 'Client · WhatsApp',
-      'Hola, ¿tienen 12 sillas Nórdicas para hoy?': 'Hi, do you have 12 Nordic chairs for today?',
-      'Sí. Quedan 14 en bodega. Genero el pedido y te envío el link de pago Wompi.': 'Yes. 14 left in stock. I’ll create the order and send you the Wompi payment link.',
-      'Dashboard · Órdenes': 'Dashboard · Orders',
-      'DIAN · factura': 'DIAN · invoice',
-      'emitida': 'issued',
-      'Plataforma Oficial / WebGL & 3D': 'Official Platform / WebGL & 3D',
-      'Desarrollo frontend SPA completo. Mapa 3D interactivo de Antioquia con D3-geo y Three.js, scroll inmersivo suavizado con GSAP (ScrollTrigger & ScrollSmoother), arquitectura bilingüe (ES/EN) con LanguageContext y SEO técnico avanzado.': 'Complete SPA frontend build. Interactive 3D map of Antioquia with D3-geo and Three.js, smooth immersive scrolling with GSAP (ScrollTrigger & ScrollSmoother), bilingual architecture (ES/EN) with LanguageContext, and advanced technical SEO.',
-      'Asistentes proyectados · Feria de las Flores': 'Projected attendees · Feria de las Flores',
-      'Municipios renderizados en 3D': 'Municipalities rendered in 3D',
-      'Rutas i18n': 'i18n routes',
-      'Sitio Comercial': 'Commercial Site',
-      'Plataforma corporativa premium para distribuidora de cuarzos y sinterizados en Medellín/Colombia. Catálogo interactivo filtrable, galería de proyectos, API REST propia y persistencia de datos/cotizaciones.': 'Premium corporate platform for a quartz and sintered-stone distributor in Medellín/Colombia. Filterable interactive catalog, project gallery, custom REST API, and data/quote persistence.',
-      'Infraestructura & Ciberseguridad': 'Infrastructure & Cybersecurity',
-      'Asesorías Jurídicas Integrales S.A.S — Red LAN & ISO/IEC 27001:2022': 'Asesorías Jurídicas Integrales S.A.S — LAN Network & ISO/IEC 27001:2022',
-      'Nodos LAN privados': 'Private LAN nodes',
-      'Cifrado BitLocker + SMB': 'BitLocker + SMB encryption',
-      'Diseño e implementación de red LAN privada cerrada (TCP/IPv4 fijo, monitoreo Veyon). Hardening de sistemas, cifrado BitLocker/SMB, bloqueo de USB via GPO, y documentación técnica oficial de cumplimiento (ISO-INV-001, ISO-CON-003, ISO-MED-002, ISO-REG-005).': 'Design and rollout of a closed private LAN network (fixed TCP/IPv4, Veyon monitoring). System hardening, BitLocker/SMB encryption, USB blocking via GPO, and official technical compliance documentation (ISO-INV-001, ISO-CON-003, ISO-MED-002, ISO-REG-005).',
-      // Habilidades
-      '03 · Habilidades y tecnologías': '03 · Skills & technologies',
-      'Stack completo, de la infraestructura al pixel': 'Full stack, from infrastructure to pixel',
-      'IA & Integraciones': 'AI & Integrations',
-      'Ciberseguridad & Herramientas': 'Cybersecurity & Tools',
-      'Mobile': 'Mobile',
-      'Crecimiento de visitas · primeras semanas': 'Traffic growth · first weeks',
-      // Contacto
-      '~/contacto — emmanuel@medellin': '~/contact — emmanuel@medellin',
-      'Hablemos de tu próximo producto': 'Let’s talk about your next product',
-      'Disponible para roles remotos y desarrollo de software de alto impacto. Respondo en menos de 24 horas.': 'Available for remote roles and high-impact software development. I reply within 24 hours.',
-      // Footer
-      'Volver arriba ↑': 'Back to top ↑'
-    };
-
-    // Recolecta los nodos de texto traducibles una sola vez.
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
-    const entries = [];
-    let node;
-    while ((node = walker.nextNode())) {
-      const raw = node.nodeValue;
-      const key = raw.trim();
-      if (!key || !dict[key]) continue;
-      const pre = raw.slice(0, raw.length - raw.replace(/^\s+/, '').length);
-      const post = raw.slice(raw.replace(/\s+$/, '').length);
-      entries.push({ node, es: raw, en: pre + dict[key] + post });
-    }
-
-    const btns = () => Array.from(document.querySelectorAll('#langToggle [data-lang]'));
-    const apply = (lang) => {
-      entries.forEach(e => { e.node.nodeValue = lang === 'en' ? e.en : e.es; });
-      document.documentElement.lang = lang;
-      btns().forEach(b => {
-        const active = b.getAttribute('data-lang') === lang;
-        b.style.background = active ? 'linear-gradient(135deg, var(--accent-deep), var(--accent))' : 'transparent';
-        b.style.color = active ? '#f5f3ff' : '#a1a1aa';
-      });
-      try { localStorage.setItem('portfolioLang', lang); } catch (e) {}
-    };
-
-    const main = document.getElementById('top') || document.body;
-    const switchTo = (lang) => {
-      if (lang === (document.documentElement.lang || 'es')) return;
-      main.style.transition = 'opacity .26s ease, filter .26s ease';
-      main.style.opacity = '0.3';
-      main.style.filter = 'blur(3px)';
-      setTimeout(() => {
-        apply(lang);
-        main.style.opacity = '1';
-        main.style.filter = 'none';
-      }, 170);
-    };
-
-    // Delegación de eventos: sobrevive a cualquier re-render.
-    document.addEventListener('click', (ev) => {
-      const b = ev.target.closest ? ev.target.closest('#langToggle [data-lang]') : null;
-      if (b) switchTo(b.getAttribute('data-lang'));
-    });
-
-    let initial = 'es';
-    try { const s = localStorage.getItem('portfolioLang'); if (s === 'en' || s === 'es') initial = s; } catch (e) {}
-    apply(initial);
-  }
-
-  renderVals() { return {}; }
+};
+function setLang(lang){
+  var d=I18N[lang]||I18N.es;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k=el.getAttribute("data-i18n"); if(d[k]!=null) el.innerHTML=d[k];
+  });
+  document.documentElement.lang=lang;
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.classList.toggle("on",b.getAttribute("data-lang")===lang);
+  });
+  try{localStorage.setItem("pfLang",lang);}catch(e){}
+  typeRole(lang);
 }
+document.querySelectorAll(".lang button").forEach(function(b){
+  b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"));});
+});
+
+// ---------- typing effect ----------
+var ROLES={
+  es:["Full-Stack Developer","Fundador de SaaS con IA","Ingeniero 3D / WebGL","Especialista en ciberseguridad"],
+  en:["Full-Stack Developer","AI SaaS Founder","3D / WebGL Engineer","Cybersecurity Specialist"]
+};
+var typeTimer=null, ti=0, ci=0, deleting=false;
+function typeRole(lang){
+  if(typeTimer){clearTimeout(typeTimer);}
+  var list=ROLES[lang]||ROLES.es; ti=0;ci=0;deleting=false;
+  var node=document.getElementById("typed");
+  function tick(){
+    var word=list[ti%list.length];
+    if(!deleting){
+      ci++; node.textContent=word.slice(0,ci);
+      if(ci===word.length){deleting=true; typeTimer=setTimeout(tick,1600); return;}
+    }else{
+      ci--; node.textContent=word.slice(0,ci);
+      if(ci===0){deleting=false; ti++;}
+    }
+    typeTimer=setTimeout(tick, deleting?45:80);
+  }
+  tick();
+}
+
+// ---------- reveal on scroll ----------
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){e.target.classList.add("in"); io.unobserve(e.target);} });
+},{rootMargin:"0px 0px -8% 0px",threshold:0.06});
+document.querySelectorAll("[data-rev]").forEach(function(el){io.observe(el);});
+
+// ---------- init ----------
+var initLang="es";
+try{var s=localStorage.getItem("pfLang"); if(s==="en"||s==="es")initLang=s;}catch(e){}
+setLang(initLang);
 </script>
 </body>
 </html>
