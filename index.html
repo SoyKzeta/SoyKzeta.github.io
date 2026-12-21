@@ -12,31 +12,38 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
-:root { --accent:#8b5cf6; --accent-deep:#7c3aed; --cyan:#06b6d4; --glow:0.22; }
+:root { --accent:#8b5cf6; --accent-deep:#7c3aed; --cyan:#06b6d4; --glow:0.22; --glass-bg:rgba(255,255,255,0.04); --glass-border:rgba(255,255,255,0.14); --glass-blur:28px; --glass-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 24px 64px rgba(0,0,0,0.6); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin:0; background:#09090b; color:#e5e7eb; font-family:'IBM Plex Sans', system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+body { margin:0; background:#070709; color:#e5e7eb; font-family:'IBM Plex Sans', system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
 a { color:#c4b5fd; text-decoration:none; }
 a:hover { color:#a78bfa; }
-::selection { background:rgba(139,92,246,0.35); }
+::selection { background:rgba(139,92,246,0.4); }
+body::-webkit-scrollbar { width:5px; }
+body::-webkit-scrollbar-track { background:rgba(0,0,0,0.4); }
+body::-webkit-scrollbar-thumb { background:linear-gradient(180deg, var(--accent), var(--cyan)); border-radius:4px; }
 @keyframes pulseDot { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.35; transform:scale(0.72); } }
-@keyframes ringPulse { 0% { box-shadow:0 0 0 0 rgba(139,92,246,0.35); } 70% { box-shadow:0 0 0 10px rgba(139,92,246,0); } 100% { box-shadow:0 0 0 0 rgba(139,92,246,0); } }
+@keyframes ringPulse { 0% { box-shadow:0 0 0 0 rgba(139,92,246,0.4); } 70% { box-shadow:0 0 0 14px rgba(139,92,246,0); } 100% { box-shadow:0 0 0 0 rgba(139,92,246,0); } }
 @keyframes gridDrift { 0% { transform:translateY(0); } 100% { transform:translateY(56px); } }
 @keyframes caret { 0%,49% { opacity:1; } 50%,100% { opacity:0; } }
+@keyframes floatOrb { 0%,100% { transform:translateY(0) scale(1); } 50% { transform:translateY(-30px) scale(1.05); } }
+@keyframes borderGlow { 0%,100% { opacity:0.5; } 50% { opacity:1; } }
 </style>
 </helmet>
 
 <div style="position:relative; min-height:100vh; overflow-x:hidden; background:#09090b;">
 
   <div style="position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;">
-    <div id="gridLayer" style="position:absolute; inset:-60px; background-image:linear-gradient(rgba(255,255,255,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.055) 1px, transparent 1px); background-size:56px 56px; animation:gridDrift 14s linear infinite; mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%); -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);"></div>
-    <div style="position:absolute; top:-320px; left:50%; transform:translateX(-50%); width:1100px; height:700px; background:radial-gradient(ellipse at center, rgba(124,58,237,0.28), transparent 65%); filter:blur(20px);"></div>
-    <div style="position:absolute; top:38%; right:-260px; width:720px; height:720px; background:radial-gradient(circle at center, rgba(6,182,212,0.14), transparent 62%); filter:blur(24px);"></div>
-    <div style="position:absolute; bottom:-200px; left:-200px; width:760px; height:600px; background:radial-gradient(circle at center, rgba(139,92,246,0.14), transparent 65%); filter:blur(24px);"></div>
+    <div id="gridLayer" style="position:absolute; inset:-60px; background-image:linear-gradient(rgba(255,255,255,0.038) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.038) 1px, transparent 1px); background-size:56px 56px; animation:gridDrift 16s linear infinite; mask-image:radial-gradient(ellipse 85% 55% at 50% 0%, #000 15%, transparent 72%); -webkit-mask-image:radial-gradient(ellipse 85% 55% at 50% 0%, #000 15%, transparent 72%);"></div>
+    <div style="position:absolute; top:-360px; left:50%; transform:translateX(-50%); width:1300px; height:800px; background:radial-gradient(ellipse at center, rgba(124,58,237,0.38), rgba(139,92,246,0.1) 45%, transparent 70%); filter:blur(28px); animation:floatOrb 18s ease-in-out infinite;"></div>
+    <div style="position:absolute; top:28%; right:-300px; width:900px; height:900px; background:radial-gradient(circle at center, rgba(6,182,212,0.2), rgba(6,182,212,0.06) 45%, transparent 65%); filter:blur(32px); animation:floatOrb 22s ease-in-out 4s infinite;"></div>
+    <div style="position:absolute; bottom:-240px; left:-240px; width:960px; height:760px; background:radial-gradient(circle at center, rgba(139,92,246,0.22), rgba(167,139,250,0.08) 45%, transparent 68%); filter:blur(28px); animation:floatOrb 26s ease-in-out 8s infinite;"></div>
+    <div style="position:absolute; top:55%; left:35%; width:600px; height:600px; background:radial-gradient(circle at center, rgba(34,211,238,0.07), transparent 60%); filter:blur(40px);"></div>
+    <div style="position:absolute; inset:0; background:linear-gradient(to bottom, transparent 60%, rgba(7,7,9,0.95) 100%);"></div>
   </div>
 
   <header style="position:fixed; top:18px; left:0; right:0; z-index:50; display:flex; justify-content:center; padding:0 16px;">
-    <nav style="display:flex; align-items:center; gap:clamp(10px,2vw,26px); flex-wrap:wrap; justify-content:center; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); background:rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.1); border-radius:999px; padding:10px 14px 10px 18px; box-shadow:0 12px 40px rgba(0,0,0,0.55);">
+    <nav style="display:flex; align-items:center; gap:clamp(10px,2vw,26px); flex-wrap:wrap; justify-content:center; backdrop-filter:blur(32px) saturate(1.8); -webkit-backdrop-filter:blur(32px) saturate(1.8); background:rgba(10,10,14,0.55); border:1px solid rgba(255,255,255,0.14); border-radius:999px; padding:10px 14px 10px 18px; box-shadow:0 24px 64px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.1), 0 0 0 1px rgba(139,92,246,0.08);">
       <a href="#top" style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px; letter-spacing:0.04em; color:#fafafa; display:flex; align-items:center; gap:8px; transition:all .3s ease;" style-hover="color:#ffffff; text-shadow:0 0 18px rgba(139,92,246,0.95), 0 0 34px rgba(6,182,212,0.5);">
         <span style="display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:8px; border:1px solid rgba(139,92,246,0.5); background:linear-gradient(140deg, rgba(139,92,246,0.3), rgba(6,182,212,0.14)); font-size:11px;">EV</span>
         SoyKzeta
@@ -53,14 +60,14 @@ a:hover { color:#a78bfa; }
         <button type="button" data-lang="es" style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; letter-spacing:0.04em; color:#f5f3ff; background:linear-gradient(135deg, var(--accent-deep), var(--accent)); border:0; padding:6px 11px; border-radius:999px; cursor:pointer; transition:all .25s ease;">ES</button>
         <button type="button" data-lang="en" style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; letter-spacing:0.04em; color:#a1a1aa; background:transparent; border:0; padding:6px 11px; border-radius:999px; cursor:pointer; transition:all .25s ease;">EN</button>
       </div>
-      <a href="./Emmanuel_Villegas_CV.pdf" download="Emmanuel_Villegas_CV.pdf" style="font-size:13px; font-weight:600; color:#f5f3ff; background:linear-gradient(135deg, var(--accent-deep), var(--accent)); border:1px solid rgba(196,181,253,0.35); padding:9px 16px; border-radius:999px; transition:all .3s ease; box-shadow:0 0 18px rgba(139,92,246,0.28);" style-hover="box-shadow:0 0 30px rgba(139,92,246,0.6); transform:translateY(-1px);">Descargar CV</a>
+      <a href="./Emmanuel_Villegas_EN.pdf" download="Emmanuel_Villegas_EN.pdf" style="font-size:13px; font-weight:600; color:#f5f3ff; background:linear-gradient(135deg, var(--accent-deep), var(--accent)); border:1px solid rgba(196,181,253,0.35); padding:9px 16px; border-radius:999px; transition:all .3s ease; box-shadow:0 0 18px rgba(139,92,246,0.28);" style-hover="box-shadow:0 0 30px rgba(139,92,246,0.6); transform:translateY(-1px);">Descargar CV</a>
     </nav>
   </header>
 
   <main id="top" style="position:relative; z-index:1; max-width:1200px; margin:0 auto; padding:clamp(120px,16vh,180px) clamp(18px,4vw,32px) 0;">
 
     <section style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:26px; padding:clamp(24px,6vh,64px) 0 clamp(40px,8vh,80px);">
-      <div data-reveal="" style="display:inline-flex; align-items:center; gap:10px; padding:7px 16px 7px 12px; border-radius:999px; border:1px solid rgba(139,92,246,0.35); background:rgba(139,92,246,0.08); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); animation:ringPulse 3.2s ease-out infinite;">
+      <div data-reveal="" style="display:inline-flex; align-items:center; gap:10px; padding:7px 18px 7px 13px; border-radius:999px; border:1px solid rgba(139,92,246,0.4); background:linear-gradient(135deg, rgba(139,92,246,0.14), rgba(6,182,212,0.06)); backdrop-filter:blur(16px) saturate(1.5); -webkit-backdrop-filter:blur(16px) saturate(1.5); box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 24px rgba(139,92,246,0.2); animation:ringPulse 3.2s ease-out infinite;">
         <span style="width:7px; height:7px; border-radius:50%; background:#a78bfa; box-shadow:0 0 10px #8b5cf6; animation:pulseDot 1.8s ease-in-out infinite;"></span>
         <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.06em; color:#d4d4d8; text-transform:uppercase;">Disponible para roles remotos y desarrollo de software de alto impacto</span>
       </div>
@@ -78,8 +85,8 @@ a:hover { color:#a78bfa; }
         <a href="#contacto" style="display:inline-flex; align-items:center; gap:10px; font-size:15px; font-weight:600; color:#e4e4e7; padding:14px 26px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.12); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); transition:all .3s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff; box-shadow:0 0 25px rgba(6,182,212,0.22);">Contactar</a>
       </div>
 
-      <div data-reveal="" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,118px), 1fr)); gap:10px; width:100%; max-width:860px; margin-top:26px;">
-        <div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 10px; border-radius:12px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.025); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#d4d4d8; transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2); transform:translateY(-3px); color:#ffffff;">Next.js 14</div>
+      <div data-reveal="" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,118px), 1fr)); gap:10px; width:100%; max-width:860px; margin-top:26px; padding:18px; border-radius:20px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.025); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08), 0 20px 60px rgba(0,0,0,0.5);">
+        <div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 10px; border-radius:12px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.025); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#d4d4d8; transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2); transform:translateY(-3px); color:#ffffff;">Next.js</div>
         <div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 10px; border-radius:12px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.025); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#d4d4d8; transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2); transform:translateY(-3px); color:#ffffff;">React 19</div>
         <div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 10px; border-radius:12px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.025); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#d4d4d8; transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2); transform:translateY(-3px); color:#ffffff;">Three.js</div>
         <div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 10px; border-radius:12px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.025); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#d4d4d8; transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2); transform:translateY(-3px); color:#ffffff;">TypeScript</div>
@@ -97,16 +104,16 @@ a:hover { color:#a78bfa; }
       <div style="display:flex; flex-direction:column; gap:22px;">
         <p style="margin:0; font-size:16px; line-height:1.75; color:#a1a1aa; font-weight:300; text-wrap:pretty;">Construyo producto de punta a punta: arquitectura backend con colas asíncronas y bases de datos relacionales, interfaces inmersivas en 3D/WebGL, e integraciones de IA y pagos en producción. Trabajo también en infraestructura y ciberseguridad bajo ISO/IEC 27001:2022.</p>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,130px), 1fr)); gap:12px;">
-          <div style="padding:16px; border-radius:14px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.02);">
-            <div style="font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; color:#ffffff;">4</div>
+          <div style="padding:18px; border-radius:16px; border:1px solid rgba(139,92,246,0.25); background:linear-gradient(145deg, rgba(139,92,246,0.1), rgba(255,255,255,0.025)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 32px rgba(139,92,246,0.15);">
+            <div style="font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; color:#ffffff;">4</div>
             <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#71717a; letter-spacing:0.05em; text-transform:uppercase; margin-top:4px;">Proyectos destacados</div>
           </div>
-          <div style="padding:16px; border-radius:14px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.02);">
-            <div style="font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; color:#ffffff;">125</div>
+          <div style="padding:18px; border-radius:16px; border:1px solid rgba(6,182,212,0.25); background:linear-gradient(145deg, rgba(6,182,212,0.08), rgba(255,255,255,0.025)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 32px rgba(6,182,212,0.12);">
+            <div style="font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; color:#ffffff;">125</div>
             <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#71717a; letter-spacing:0.05em; text-transform:uppercase; margin-top:4px;">Municipios en 3D</div>
           </div>
-          <div style="padding:16px; border-radius:14px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.02);">
-            <div style="font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; color:#ffffff;">8</div>
+          <div style="padding:18px; border-radius:16px; border:1px solid rgba(139,92,246,0.25); background:linear-gradient(145deg, rgba(139,92,246,0.1), rgba(255,255,255,0.025)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 32px rgba(139,92,246,0.15);">
+            <div style="font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; color:#ffffff;">8</div>
             <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#71717a; letter-spacing:0.05em; text-transform:uppercase; margin-top:4px;">Controles ISO aplicados</div>
           </div>
         </div>
@@ -124,7 +131,7 @@ a:hover { color:#a78bfa; }
 
       <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:stretch;">
 
-        <article data-reveal="" style="flex:1 1 min(100%, 420px); min-width:0; display:flex; flex-direction:column; gap:22px; padding:clamp(22px,2.4vw,34px); border-radius:22px; border:1px solid rgba(255,255,255,0.1); background:linear-gradient(155deg, rgba(139,92,246,0.09), rgba(9,9,11,0.6) 55%); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2);">
+        <article data-reveal="" style="flex:1 1 min(100%, 420px); min-width:0; display:flex; flex-direction:column; gap:22px; padding:clamp(22px,2.4vw,34px); border-radius:26px; border:1px solid rgba(255,255,255,0.13); background:linear-gradient(155deg, rgba(139,92,246,0.12), rgba(255,255,255,0.03) 40%, rgba(7,7,9,0.7) 100%); backdrop-filter:blur(28px) saturate(1.4); -webkit-backdrop-filter:blur(28px) saturate(1.4); box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(139,92,246,0.06); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.6); box-shadow:0 0 70px rgba(139,92,246,0.35), inset 0 1px 0 rgba(255,255,255,0.15), 0 32px 80px rgba(0,0,0,0.5);">
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
             <span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#c4b5fd; padding:5px 11px; border-radius:999px; border:1px solid rgba(139,92,246,0.4); background:rgba(139,92,246,0.12);">SaaS con IA / Multitenant</span>
             <span style="display:inline-flex; align-items:center; gap:7px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#fbbf24; padding:5px 11px; border-radius:999px; border:1px solid rgba(251,191,36,0.3); background:rgba(251,191,36,0.08);"><span style="width:6px; height:6px; border-radius:50%; background:#fbbf24; animation:pulseDot 1.8s ease-in-out infinite;"></span>En desarrollo</span>
@@ -135,7 +142,7 @@ a:hover { color:#a78bfa; }
           </div>
 
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,190px), 1fr)); gap:14px; margin-top:auto;">
-            <div style="display:flex; flex-direction:column; gap:9px; padding:16px; border-radius:16px; border:1px solid rgba(255,255,255,0.08); background:rgba(3,7,18,0.7);">
+            <div style="display:flex; flex-direction:column; gap:9px; padding:16px; border-radius:16px; border:1px solid rgba(255,255,255,0.1); background:linear-gradient(145deg, rgba(255,255,255,0.04), rgba(0,0,0,0.6)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);">
               <div style="display:flex; align-items:center; gap:8px; padding-bottom:9px; border-bottom:1px solid rgba(255,255,255,0.07);">
                 <span style="width:22px; height:22px; border-radius:50%; background:linear-gradient(140deg, rgba(139,92,246,0.5), rgba(6,182,212,0.3)); display:inline-block;"></span>
                 <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa;">Cliente · WhatsApp</span>
@@ -148,7 +155,7 @@ a:hover { color:#a78bfa; }
                 <span style="width:5px; height:5px; border-radius:50%; background:#a78bfa; animation:pulseDot 1.4s ease-in-out .4s infinite;"></span>
               </div>
             </div>
-            <div style="display:flex; flex-direction:column; gap:12px; padding:16px; border-radius:16px; border:1px solid rgba(255,255,255,0.08); background:rgba(3,7,18,0.7);">
+            <div style="display:flex; flex-direction:column; gap:12px; padding:16px; border-radius:16px; border:1px solid rgba(255,255,255,0.1); background:linear-gradient(145deg, rgba(255,255,255,0.04), rgba(0,0,0,0.6)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);">
               <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:9px; border-bottom:1px solid rgba(255,255,255,0.07);">
                 <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa;">Dashboard · Órdenes</span>
                 <span style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#22d3ee;">live</span>
@@ -172,7 +179,7 @@ a:hover { color:#a78bfa; }
             <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Node.js</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Express</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">TypeScript</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Next.js 14</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Next.js</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Tailwind</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">PostgreSQL</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Prisma</span>
@@ -180,12 +187,16 @@ a:hover { color:#a78bfa; }
             <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">BullMQ</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#c4b5fd; padding:5px 9px; border-radius:7px; border:1px solid rgba(139,92,246,0.3); background:rgba(139,92,246,0.1);">Anthropic Claude API</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Wompi</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">AWS EC2</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Docker Compose</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Nginx</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#a1a1aa; padding:5px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03);">Vercel</span>
           </div>
         </article>
 
         <div style="flex:1 1 min(100%, 420px); min-width:0; display:flex; flex-direction:column; gap:16px;">
 
-        <article data-reveal="" style="display:flex; flex-direction:column; gap:18px; padding:clamp(22px,2.2vw,30px); border-radius:22px; border:1px solid rgba(255,255,255,0.1); background:linear-gradient(155deg, rgba(6,182,212,0.08), rgba(9,9,11,0.6) 60%); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2);">
+        <article data-reveal="" style="display:flex; flex-direction:column; gap:18px; padding:clamp(22px,2.2vw,30px); border-radius:26px; border:1px solid rgba(255,255,255,0.13); background:linear-gradient(155deg, rgba(6,182,212,0.1), rgba(255,255,255,0.03) 40%, rgba(7,7,9,0.65) 100%); backdrop-filter:blur(28px) saturate(1.4); -webkit-backdrop-filter:blur(28px) saturate(1.4); box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(6,182,212,0.05); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(6,182,212,0.55); box-shadow:0 0 70px rgba(6,182,212,0.25), inset 0 1px 0 rgba(255,255,255,0.15), 0 32px 80px rgba(0,0,0,0.5);">
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
             <span style="font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#67e8f9; padding:5px 11px; border-radius:999px; border:1px solid rgba(6,182,212,0.4); background:rgba(6,182,212,0.12);">Plataforma Oficial / WebGL &amp; 3D</span>
             <span style="display:inline-flex; align-items:center; gap:7px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#4ade80; padding:5px 11px; border-radius:999px; border:1px solid rgba(74,222,128,0.3); background:rgba(74,222,128,0.08);"><span style="width:6px; height:6px; border-radius:50%; background:#4ade80;"></span>En producción</span>
@@ -196,18 +207,22 @@ a:hover { color:#a78bfa; }
               <a href="https://fondasdemipuebloantioqueno.com.co" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#67e8f9; display:inline-flex; align-items:center; gap:6px; align-self:flex-start; transition:all .25s ease;" style-hover="text-shadow:0 0 14px rgba(6,182,212,0.8);">fondasdemipuebloantioqueno.com.co ↗</a>
               <p style="margin:0; font-size:15px; line-height:1.7; color:#a1a1aa; font-weight:300; text-wrap:pretty;">Desarrollo frontend SPA completo. Mapa 3D interactivo de Antioquia con D3-geo y Three.js, scroll inmersivo suavizado con GSAP (ScrollTrigger &amp; ScrollSmoother), arquitectura bilingüe (ES/EN) con LanguageContext y SEO técnico avanzado.</p>
             </div>
-            <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px;">
-              <div style="min-width:0; padding:14px 12px; border-radius:14px; border:1px solid rgba(255,255,255,0.08); background:rgba(3,7,18,0.6);">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,100px), 1fr)); gap:10px;">
+              <div style="min-width:0; padding:14px 12px; border-radius:14px; border:1px solid rgba(255,255,255,0.1); background:linear-gradient(145deg, rgba(255,255,255,0.045), rgba(0,0,0,0.5)); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);">
                 <div style="font-family:'Space Grotesk',sans-serif; font-size:clamp(19px,2vw,25px); font-weight:700; color:#ffffff;">+60.000</div>
                 <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#71717a; margin-top:5px; line-height:1.4;">Asistentes proyectados · Feria de las Flores</div>
               </div>
-              <div style="min-width:0; padding:14px 12px; border-radius:14px; border:1px solid rgba(255,255,255,0.08); background:rgba(3,7,18,0.6);">
+              <div style="min-width:0; padding:14px 12px; border-radius:14px; border:1px solid rgba(255,255,255,0.1); background:linear-gradient(145deg, rgba(255,255,255,0.045), rgba(0,0,0,0.5)); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);">
                 <div style="font-family:'Space Grotesk',sans-serif; font-size:clamp(19px,2vw,25px); font-weight:700; color:#ffffff;">125</div>
                 <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#71717a; margin-top:5px; line-height:1.4;">Municipios renderizados en 3D</div>
               </div>
-              <div style="min-width:0; padding:14px 12px; border-radius:14px; border:1px solid rgba(255,255,255,0.08); background:rgba(3,7,18,0.6);">
+              <div style="min-width:0; padding:14px 12px; border-radius:14px; border:1px solid rgba(255,255,255,0.1); background:linear-gradient(145deg, rgba(255,255,255,0.045), rgba(0,0,0,0.5)); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);">
                 <div style="font-family:'Space Grotesk',sans-serif; font-size:clamp(19px,2vw,25px); font-weight:700; color:#ffffff;">18+</div>
                 <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#71717a; margin-top:5px; line-height:1.4;">Rutas i18n</div>
+              </div>
+              <div style="min-width:0; padding:14px 12px; border-radius:14px; border:1px solid rgba(6,182,212,0.25); background:rgba(6,182,212,0.07);">
+                <div style="font-family:'Space Grotesk',sans-serif; font-size:clamp(19px,2vw,25px); font-weight:700; color:#22d3ee;">+151%</div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#71717a; margin-top:5px; line-height:1.4;">Crecimiento de visitas · primeras semanas</div>
               </div>
             </div>
           </div>
@@ -224,7 +239,7 @@ a:hover { color:#a78bfa; }
 
         <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:stretch;">
 
-        <article data-reveal="" style="flex:1 1 min(100%, 230px); min-width:0; display:flex; flex-direction:column; gap:16px; padding:clamp(20px,2vw,26px); border-radius:22px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.022); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2);">
+        <article data-reveal="" style="flex:1 1 min(100%, 230px); min-width:0; display:flex; flex-direction:column; gap:16px; padding:clamp(20px,2vw,26px); border-radius:24px; border:1px solid rgba(255,255,255,0.12); background:linear-gradient(145deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015)); backdrop-filter:blur(28px) saturate(1.3); -webkit-backdrop-filter:blur(28px) saturate(1.3); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 24px 64px rgba(0,0,0,0.55); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.55); box-shadow:0 0 60px rgba(139,92,246,0.3), inset 0 1px 0 rgba(255,255,255,0.14), 0 24px 64px rgba(0,0,0,0.5);">
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
             <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:#d4d4d8; padding:5px 10px; border-radius:999px; border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.05);">Sitio Comercial</span>
             <span style="display:inline-flex; align-items:center; gap:6px; font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#4ade80;"><span style="width:6px; height:6px; border-radius:50%; background:#4ade80;"></span>En producción</span>
@@ -243,7 +258,7 @@ a:hover { color:#a78bfa; }
           </div>
         </article>
 
-        <article id="ciberseguridad" data-reveal="" style="flex:1 1 min(100%, 230px); min-width:0; display:flex; flex-direction:column; gap:16px; padding:clamp(20px,2vw,26px); border-radius:22px; border:1px solid rgba(255,255,255,0.1); background:linear-gradient(160deg, rgba(6,182,212,0.07), rgba(9,9,11,0.5) 60%); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2);">
+        <article id="ciberseguridad" data-reveal="" style="flex:1 1 min(100%, 230px); min-width:0; display:flex; flex-direction:column; gap:16px; padding:clamp(20px,2vw,26px); border-radius:24px; border:1px solid rgba(255,255,255,0.12); background:linear-gradient(160deg, rgba(6,182,212,0.1), rgba(255,255,255,0.02) 50%, rgba(7,7,9,0.6) 100%); backdrop-filter:blur(28px) saturate(1.3); -webkit-backdrop-filter:blur(28px) saturate(1.3); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 24px 64px rgba(0,0,0,0.55), 0 0 0 1px rgba(6,182,212,0.04); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(6,182,212,0.5); box-shadow:0 0 60px rgba(6,182,212,0.22), inset 0 1px 0 rgba(255,255,255,0.14), 0 24px 64px rgba(0,0,0,0.5);">
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
             <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:#67e8f9; padding:5px 10px; border-radius:999px; border:1px solid rgba(6,182,212,0.35); background:rgba(6,182,212,0.1);">Infraestructura &amp; Ciberseguridad</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#71717a;">2026</span>
@@ -287,7 +302,7 @@ a:hover { color:#a78bfa; }
       </div>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%,250px), 1fr)); gap:16px;">
 
-        <div data-reveal="" style="display:flex; flex-direction:column; gap:16px; padding:24px; border-radius:20px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.022); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2);">
+        <div data-reveal="" style="display:flex; flex-direction:column; gap:16px; padding:26px; border-radius:22px; border:1px solid rgba(255,255,255,0.11); background:linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)); backdrop-filter:blur(24px) saturate(1.3); -webkit-backdrop-filter:blur(24px) saturate(1.3); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 20px 56px rgba(0,0,0,0.5); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 50px rgba(139,92,246,0.25), inset 0 1px 0 rgba(255,255,255,0.14), 0 20px 56px rgba(0,0,0,0.45);">
           <div style="display:flex; align-items:center; gap:10px;">
             <span style="width:8px; height:8px; border-radius:2px; background:var(--accent); box-shadow:0 0 12px rgba(139,92,246,0.9);"></span>
             <h3 style="font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600; margin:0; color:#fafafa;">Backend &amp; Cloud</h3>
@@ -302,29 +317,42 @@ a:hover { color:#a78bfa; }
             <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">BullMQ</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Redis</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">PostgreSQL</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Railway</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">MongoDB</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">SQL Server</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Firebase</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Docker</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Docker Compose</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">AWS EC2</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Azure</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Nginx</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Certbot SSL</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Vercel</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Railway</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">JWT</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(139,92,246,0.5); color:#ffffff;">Webhooks</span>
           </div>
         </div>
 
-        <div data-reveal="" style="display:flex; flex-direction:column; gap:16px; padding:24px; border-radius:20px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.022); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2);">
+        <div data-reveal="" style="display:flex; flex-direction:column; gap:16px; padding:26px; border-radius:22px; border:1px solid rgba(255,255,255,0.11); background:linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)); backdrop-filter:blur(24px) saturate(1.3); -webkit-backdrop-filter:blur(24px) saturate(1.3); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 20px 56px rgba(0,0,0,0.5); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 50px rgba(139,92,246,0.25), inset 0 1px 0 rgba(255,255,255,0.14), 0 20px 56px rgba(0,0,0,0.45);">
           <div style="display:flex; align-items:center; gap:10px;">
             <span style="width:8px; height:8px; border-radius:2px; background:var(--cyan); box-shadow:0 0 12px rgba(6,182,212,0.9);"></span>
             <h3 style="font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600; margin:0; color:#fafafa;">Frontend &amp; 3D</h3>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:7px;">
             <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">React 19</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Next.js 14</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Next.js</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Vite</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Vue.js</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Tailwind CSS</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Three.js</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">D3-geo</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">GSAP</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">GSAP 3</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Framer Motion</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">shadcn/ui</span>
           </div>
         </div>
 
-        <div data-reveal="" style="display:flex; flex-direction:column; gap:16px; padding:24px; border-radius:20px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.022); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2);">
+        <div data-reveal="" style="display:flex; flex-direction:column; gap:16px; padding:26px; border-radius:22px; border:1px solid rgba(255,255,255,0.11); background:linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)); backdrop-filter:blur(24px) saturate(1.3); -webkit-backdrop-filter:blur(24px) saturate(1.3); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 20px 56px rgba(0,0,0,0.5); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 50px rgba(139,92,246,0.25), inset 0 1px 0 rgba(255,255,255,0.14), 0 20px 56px rgba(0,0,0,0.45);">
           <div style="display:flex; align-items:center; gap:10px;">
             <span style="width:8px; height:8px; border-radius:2px; background:#a78bfa; box-shadow:0 0 12px rgba(167,139,250,0.9);"></span>
             <h3 style="font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600; margin:0; color:#fafafa;">IA &amp; Integraciones</h3>
@@ -338,7 +366,19 @@ a:hover { color:#a78bfa; }
           </div>
         </div>
 
-        <div data-reveal="" style="display:flex; flex-direction:column; gap:16px; padding:24px; border-radius:20px; border:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.022); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2);">
+        <div data-reveal="" style="display:flex; flex-direction:column; gap:16px; padding:26px; border-radius:22px; border:1px solid rgba(255,255,255,0.11); background:linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)); backdrop-filter:blur(24px) saturate(1.3); -webkit-backdrop-filter:blur(24px) saturate(1.3); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 20px 56px rgba(0,0,0,0.5); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 50px rgba(139,92,246,0.25), inset 0 1px 0 rgba(255,255,255,0.14), 0 20px 56px rgba(0,0,0,0.45);">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="width:8px; height:8px; border-radius:2px; background:#fb923c; box-shadow:0 0 12px rgba(251,146,60,0.9);"></span>
+            <h3 style="font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600; margin:0; color:#fafafa;">Mobile</h3>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:7px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(251,146,60,0.5); color:#ffffff;">React Native</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(251,146,60,0.5); color:#ffffff;">Expo</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(251,146,60,0.5); color:#ffffff;">Firebase</span>
+          </div>
+        </div>
+
+        <div data-reveal="" style="display:flex; flex-direction:column; gap:16px; padding:26px; border-radius:22px; border:1px solid rgba(255,255,255,0.11); background:linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)); backdrop-filter:blur(24px) saturate(1.3); -webkit-backdrop-filter:blur(24px) saturate(1.3); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 20px 56px rgba(0,0,0,0.5); transition:all .35s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 50px rgba(139,92,246,0.25), inset 0 1px 0 rgba(255,255,255,0.14), 0 20px 56px rgba(0,0,0,0.45);">
           <div style="display:flex; align-items:center; gap:10px;">
             <span style="width:8px; height:8px; border-radius:2px; background:#22d3ee; box-shadow:0 0 12px rgba(34,211,238,0.9);"></span>
             <h3 style="font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600; margin:0; color:#fafafa;">Ciberseguridad &amp; Herramientas</h3>
@@ -347,10 +387,18 @@ a:hover { color:#a78bfa; }
             <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">ISO/IEC 27001:2022</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">BitLocker</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Hardening GPO</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Git/GitHub</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Cursor</span>
-            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Power BI</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Cypress</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Selenium</span>
             <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Postman</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">TestRail</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Git/GitHub</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Scrum</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Kanban</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Jira</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Power BI</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">PySpark</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Cursor</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#d4d4d8; padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); transition:all .25s ease;" style-hover="border-color:rgba(6,182,212,0.5); color:#ffffff;">Claude Code</span>
           </div>
         </div>
 
@@ -358,8 +406,8 @@ a:hover { color:#a78bfa; }
     </section>
 
     <section id="contacto" data-reveal="" style="padding:clamp(40px,7vh,80px) 0;">
-      <div style="position:relative; border-radius:26px; border:1px solid rgba(139,92,246,0.28); background:linear-gradient(150deg, rgba(124,58,237,0.14), rgba(3,7,18,0.85) 55%); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 0 60px rgba(139,92,246,0.18); overflow:hidden;">
-        <div style="display:flex; align-items:center; gap:8px; padding:12px 18px; border-bottom:1px solid rgba(255,255,255,0.08); background:rgba(0,0,0,0.35);">
+      <div style="position:relative; border-radius:28px; border:1px solid rgba(139,92,246,0.35); background:linear-gradient(150deg, rgba(124,58,237,0.18), rgba(255,255,255,0.03) 45%, rgba(3,7,18,0.8) 100%); backdrop-filter:blur(32px) saturate(1.5); -webkit-backdrop-filter:blur(32px) saturate(1.5); box-shadow:inset 0 1px 0 rgba(255,255,255,0.14), 0 0 80px rgba(139,92,246,0.25), 0 40px 100px rgba(0,0,0,0.65); overflow:hidden;">
+        <div style="display:flex; align-items:center; gap:8px; padding:12px 20px; border-bottom:1px solid rgba(255,255,255,0.08); background:rgba(0,0,0,0.5); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);">
           <span style="width:10px; height:10px; border-radius:50%; background:#ef4444; opacity:.8;"></span>
           <span style="width:10px; height:10px; border-radius:50%; background:#fbbf24; opacity:.8;"></span>
           <span style="width:10px; height:10px; border-radius:50%; background:#4ade80; opacity:.8;"></span>
@@ -372,11 +420,11 @@ a:hover { color:#a78bfa; }
             <p style="margin:0; font-size:15.5px; line-height:1.7; color:#a1a1aa; font-weight:300; max-width:46ch; text-wrap:pretty;">Disponible para roles remotos y desarrollo de software de alto impacto. Respondo en menos de 24 horas.</p>
           </div>
           <div style="display:flex; flex-direction:column; gap:10px;">
-            <a href="mailto:emmanuelville@hotmail.com" style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; border-radius:14px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.03); color:#e4e4e7; transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2); transform:translateX(3px); color:#ffffff;">
+            <a href="mailto:emmanuelville@hotmail.com" style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 20px; border-radius:16px; border:1px solid rgba(255,255,255,0.11); background:linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08); color:#e4e4e7; transition:all .3s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 40px rgba(139,92,246,0.2), inset 0 1px 0 rgba(255,255,255,0.1); transform:translateX(4px); color:#ffffff;">
               <span style="display:flex; flex-direction:column; gap:3px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#71717a;">Email</span><span style="font-size:14.5px;">emmanuelville@hotmail.com</span></span>
               <span style="font-family:'JetBrains Mono',monospace; color:#a78bfa;">→</span>
             </a>
-            <a href="https://www.linkedin.com/in/villegas-emmanuel31/" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px; border-radius:14px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.03); color:#e4e4e7; transition:all .3s ease;" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 25px rgba(139,92,246,0.2); transform:translateX(3px); color:#ffffff;">
+            <a href="https://www.linkedin.com/in/villegas-emmanuel31/" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 20px; border-radius:16px; border:1px solid rgba(255,255,255,0.11); background:linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.08); color:#e4e4e7; transition:all .3s cubic-bezier(.22,.61,.36,1);" style-hover="border-color:rgba(139,92,246,0.5); box-shadow:0 0 40px rgba(139,92,246,0.2), inset 0 1px 0 rgba(255,255,255,0.1); transform:translateX(4px); color:#ffffff;">
               <span style="display:flex; flex-direction:column; gap:3px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:#71717a;">LinkedIn</span><span style="font-size:14.5px;">villegas-emmanuel31</span></span>
               <span style="font-family:'JetBrains Mono',monospace; color:#a78bfa;">↗</span>
             </a>
@@ -389,7 +437,7 @@ a:hover { color:#a78bfa; }
       </div>
     </section>
 
-    <footer style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding:28px 0 40px; border-top:1px solid rgba(255,255,255,0.07);">
+    <footer style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding:28px 0 40px; border-top:1px solid rgba(255,255,255,0.09); margin-top:8px;">
       <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#52525b;">© 2026 Emmanuel Villegas Urrea · Medellín, Colombia.</span>
       <div style="display:flex; align-items:center; gap:18px;">
         <a href="https://github.com/SoyKzeta" target="_blank" rel="noopener" style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#71717a; transition:color .25s ease;" style-hover="color:#c4b5fd;">GitHub</a>
@@ -500,6 +548,8 @@ class Component extends DCLogic {
       'Stack completo, de la infraestructura al pixel': 'Full stack, from infrastructure to pixel',
       'IA & Integraciones': 'AI & Integrations',
       'Ciberseguridad & Herramientas': 'Cybersecurity & Tools',
+      'Mobile': 'Mobile',
+      'Crecimiento de visitas · primeras semanas': 'Traffic growth · first weeks',
       // Contacto
       '~/contacto — emmanuel@medellin': '~/contact — emmanuel@medellin',
       'Hablemos de tu próximo producto': 'Let’s talk about your next product',
